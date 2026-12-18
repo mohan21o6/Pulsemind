@@ -1,4 +1,4 @@
-import { CheckCircle2 } from "lucide-react";
+import { BarChart3, CheckCircle2, Inbox, MessageSquare, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   compareCommentDrafts,
@@ -78,6 +78,19 @@ export default function App() {
 
   const [toast, setToast] = useState<string | null>(null);
   const [bootError, setBootError] = useState<string | null>(null);
+  const [insightsOpen, setInsightsOpen] = useState(false);
+  const [mobileTab, setMobileTab] = useState<"inbox" | "studio" | "insights">("studio");
+
+  useEffect(() => {
+    if (!insightsOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setInsightsOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [insightsOpen]);
 
   const showToast = useCallback((message: string) => {
     setToast(message);
@@ -191,6 +204,7 @@ export default function App() {
     setCompareError(null);
     setDecisionError(null);
     setLastDecision(null);
+    setMobileTab("studio");
   };
 
   const handleCreateComment = async (payload: {
@@ -355,39 +369,84 @@ export default function App() {
     }
   };
 
+  const currentBrand = brands.find((b) => b.id === selectedBrandId) ?? null;
+
   const recalledCount =
     compareData?.memories_used.length ??
     selectedComment?.latest_draft?.memories_used.length ??
     null;
 
+  const renderInsightsCard = (onClose?: () => void) => (
+    <section className="flex h-full min-h-0 flex-col overflow-hidden rounded-[18px] border border-[#E5E7EB] bg-[#F8F9FC] shadow-sm">
+      <div className="flex flex-none items-center justify-between gap-2 border-b border-[#E5E7EB] bg-[#F8F9FC] px-4 py-3">
+        <div>
+          <h2 className="font-display text-base font-semibold text-[#111827]">Insights</h2>
+          <p className="text-[13px] uppercase tracking-wider text-[#64748B]">
+            {currentBrand?.name ?? (selectedBrandId || "Workspace")}
+          </p>
+        </div>
+        {onClose && (
+          <button
+            type="button"
+            aria-label="Close insights drawer"
+            onClick={onClose}
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[#E5E7EB] bg-[#FFFFFF] text-[#64748B] transition hover:text-[#111827]"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        )}
+      </div>
+
+      <div className="thin-scrollbar flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-4">
+        <LearningCurvePanel
+          stats={stats}
+          voiceStats={voiceStats}
+          experiment={experiment}
+          recalledCount={recalledCount}
+          loading={statsLoading}
+          error={statsError}
+        />
+
+        <VoiceLessonsPanel
+          brandId={selectedBrandId}
+          data={voiceLessons}
+          loading={voiceLessonsLoading}
+        />
+      </div>
+    </section>
+  );
+
   return (
-    <div className="app-bg-glow min-h-screen text-[#EEF1FB]">
+    <div className="app-bg-glow flex h-[100dvh] flex-col overflow-hidden text-[#111827]">
       <TopBar
         brands={brands}
         selectedBrandId={selectedBrandId}
         onSelectBrand={handleSelectBrand}
         onResetDemo={handleResetDemo}
+        onOpenInsights={() => setInsightsOpen(true)}
         resetting={resettingDemo}
         disabled={comparing || submittingDecision}
       />
 
       {toast && (
-        <div className="fixed bottom-5 right-5 z-50 flex items-center gap-2 rounded-xl border border-[#3DDBB5]/50 bg-[#131A2E] px-4 py-2.5 text-sm font-medium text-[#3DDBB5] shadow-2xl">
-          <CheckCircle2 className="h-4 w-4 text-[#3DDBB5]" />
+        <div className="fixed bottom-20 right-4 z-50 flex items-center gap-2 rounded-xl border border-[#16A34A]/35 bg-[#FFFFFF] px-4 py-2.5 text-sm font-medium text-[#16A34A] shadow-lg md:bottom-5 md:right-5">
+          <CheckCircle2 className="h-4 w-4 text-[#16A34A]" />
           <span>{toast}</span>
         </div>
       )}
 
-      <main className="mx-auto w-full max-w-[1520px] space-y-5 px-4 py-5 sm:px-6">
-        {bootError && (
-          <div className="rounded-xl border border-[#FFB4BD]/40 bg-[#3A1620] p-4 text-sm text-[#FFB4BD]">
-            {bootError}
-          </div>
-        )}
+      {bootError && (
+        <div className="mx-4 mt-3 flex-none rounded-xl border border-[#DC2626]/30 bg-[#FEF2F2] px-4 py-2.5 text-sm text-[#DC2626]">
+          {bootError}
+        </div>
+      )}
 
-        <div className="grid grid-cols-1 gap-5 min-[900px]:grid-cols-[280px_minmax(0,1fr)_320px] min-[900px]:items-start">
-          {/* Left column: Inbox (280px sticky on >=900px; 2nd when stacked <900px) */}
-          <div className="order-2 min-w-0 min-[900px]:sticky min-[900px]:top-[80px] min-[900px]:order-1">
+      <main className="min-h-0 flex-1 p-4">
+        <div className="grid h-full min-h-0 grid-cols-1 items-stretch gap-4 md:grid-cols-[minmax(240px,280px)_minmax(0,1fr)] lg:grid-cols-[minmax(220px,260px)_minmax(0,1fr)_minmax(280px,320px)] xl:grid-cols-[minmax(260px,300px)_minmax(0,1fr)_minmax(300px,360px)]">
+          {/* Left column: Inbox */}
+          <div
+            className={`h-full min-h-0 ${mobileTab === "inbox" ? "block" : "hidden"} md:block`}
+          >
             <InboxPanel
               comments={comments}
               followers={followers}
@@ -400,59 +459,142 @@ export default function App() {
             />
           </div>
 
-          {/* Center column: Reply Studio + Experiment + Memory Explorer (1st when stacked <900px) */}
-          <div className="order-1 min-w-0 space-y-5 min-[900px]:order-2">
-            <ReplyStudio
-              comment={selectedComment}
-              compareData={compareData}
-              lastDecision={lastDecision}
-              comparing={comparing}
-              compareError={compareError}
-              submittingDecision={submittingDecision}
-              decisionError={decisionError}
-              onCompare={handleCompare}
-              onSubmitDecision={handleSubmitDecision}
-            />
+          {/* Center column: Studio */}
+          <div
+            className={`h-full min-h-0 ${mobileTab === "studio" ? "block" : "hidden"} md:block`}
+          >
+            <section className="flex h-full min-h-0 flex-col overflow-hidden rounded-[18px] border border-[#E5E7EB] bg-[#FFFFFF] shadow-sm">
+              <div className="flex flex-none flex-wrap items-center justify-between gap-2 border-b border-[#E5E7EB] bg-[#FFFFFF] px-4 py-3">
+                <div className="flex min-w-0 flex-wrap items-center gap-2">
+                  <h2 className="truncate font-display text-base font-semibold text-[#111827]">
+                    {selectedComment?.follower?.display_name ?? "Reply Studio"}
+                  </h2>
+                  {selectedComment?.follower?.handle && (
+                    <span className="truncate text-sm text-[#64748B]">
+                      {selectedComment.follower.handle}
+                    </span>
+                  )}
+                  {selectedComment && (
+                    <span className="rounded-lg border border-[#E5E7EB] bg-[#F8F9FC] px-2.5 py-0.5 text-[13px] font-semibold uppercase tracking-wide text-[#64748B]">
+                      {selectedComment.platform}
+                    </span>
+                  )}
+                </div>
 
-            <ExperimentPanel
-              brandId={selectedBrandId}
-              experiment={experiment}
-              starting={experimentStarting}
-              error={experimentError}
-              onStart={handleStartExperiment}
-            />
+                {currentBrand && (
+                  <span className="shrink-0 rounded-full border border-[#7C3AED]/25 bg-[#EDE9FE] px-2.5 py-0.5 text-[13px] font-semibold uppercase tracking-wide text-[#7C3AED]">
+                    {currentBrand.name}
+                  </span>
+                )}
+              </div>
 
-            <MemoryExplorer
-              brandId={selectedBrandId}
-              query={memoryQuery}
-              onQueryChange={setMemoryQuery}
-              results={memoryResults}
-              hasSearched={memorySearched}
-              searching={memorySearching}
-              error={memoryError}
-              onSearch={handleMemorySearch}
-            />
+              <div className="thin-scrollbar min-h-0 flex-1 space-y-4 overflow-y-auto p-4">
+                <ReplyStudio
+                  comment={selectedComment}
+                  compareData={compareData}
+                  lastDecision={lastDecision}
+                  comparing={comparing}
+                  compareError={compareError}
+                  submittingDecision={submittingDecision}
+                  decisionError={decisionError}
+                  onCompare={handleCompare}
+                  onSubmitDecision={handleSubmitDecision}
+                />
+
+                <ExperimentPanel
+                  brandId={selectedBrandId}
+                  experiment={experiment}
+                  starting={experimentStarting}
+                  error={experimentError}
+                  onStart={handleStartExperiment}
+                />
+
+                <MemoryExplorer
+                  brandId={selectedBrandId}
+                  query={memoryQuery}
+                  onQueryChange={setMemoryQuery}
+                  results={memoryResults}
+                  hasSearched={memorySearched}
+                  searching={memorySearching}
+                  error={memoryError}
+                  onSearch={handleMemorySearch}
+                />
+              </div>
+            </section>
           </div>
 
-          {/* Right column: KPI tiles + learning curve + Voice Lessons (320px sticky on >=900px; 3rd when stacked <900px) */}
-          <div className="order-3 min-w-0 space-y-5 min-[900px]:sticky min-[900px]:top-[80px]">
-            <LearningCurvePanel
-              stats={stats}
-              voiceStats={voiceStats}
-              experiment={experiment}
-              recalledCount={recalledCount}
-              loading={statsLoading}
-              error={statsError}
-            />
-
-            <VoiceLessonsPanel
-              brandId={selectedBrandId}
-              data={voiceLessons}
-              loading={voiceLessonsLoading}
-            />
+          {/* Right column: Insights (Desktop >=1024px & Mobile <768px Insights tab) */}
+          <div
+            className={`h-full min-h-0 ${mobileTab === "insights" ? "block" : "hidden"} md:hidden lg:block`}
+          >
+            {renderInsightsCard()}
           </div>
         </div>
       </main>
+
+      {/* Tablet (768-1023px) slide-over drawer for Insights */}
+      {insightsOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Insights drawer"
+          onClick={() => setInsightsOpen(false)}
+          className="fixed inset-0 z-40 hidden justify-end bg-[#111827]/35 backdrop-blur-sm md:flex lg:hidden"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="h-full w-[360px] max-w-[90vw] p-4"
+          >
+            {renderInsightsCard(() => setInsightsOpen(false))}
+          </div>
+        </div>
+      )}
+
+      {/* Mobile (<768px) bottom tab bar */}
+      <nav
+        aria-label="Mobile sections"
+        className="grid flex-none grid-cols-3 gap-2 border-t border-[#E5E7EB] bg-[#FFFFFF]/95 px-4 pt-2 pb-[max(8px,env(safe-area-inset-bottom))] md:hidden"
+      >
+        <button
+          type="button"
+          aria-pressed={mobileTab === "inbox"}
+          onClick={() => setMobileTab("inbox")}
+          className={`flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl text-sm font-semibold transition ${
+            mobileTab === "inbox"
+              ? "bg-[#7C3AED] text-[#FFFFFF]"
+              : "border border-[#E5E7EB] bg-[#F8F9FC] text-[#64748B]"
+          }`}
+        >
+          <Inbox className="h-4 w-4" />
+          Inbox
+        </button>
+        <button
+          type="button"
+          aria-pressed={mobileTab === "studio"}
+          onClick={() => setMobileTab("studio")}
+          className={`flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl text-sm font-semibold transition ${
+            mobileTab === "studio"
+              ? "bg-[#7C3AED] text-[#FFFFFF]"
+              : "border border-[#E5E7EB] bg-[#F8F9FC] text-[#64748B]"
+          }`}
+        >
+          <MessageSquare className="h-4 w-4" />
+          Studio
+        </button>
+        <button
+          type="button"
+          aria-pressed={mobileTab === "insights"}
+          onClick={() => setMobileTab("insights")}
+          className={`flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl text-sm font-semibold transition ${
+            mobileTab === "insights"
+              ? "bg-[#7C3AED] text-[#FFFFFF]"
+              : "border border-[#E5E7EB] bg-[#F8F9FC] text-[#64748B]"
+          }`}
+        >
+          <BarChart3 className="h-4 w-4" />
+          Insights
+        </button>
+      </nav>
     </div>
   );
 }

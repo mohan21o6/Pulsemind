@@ -18,9 +18,9 @@ interface InboxPanelProps {
 }
 
 const STATUS_STYLES: Record<string, string> = {
-  new: "border-[#7C83FF]/45 bg-[#7C83FF]/15 text-[#EEF1FB]",
-  drafted: "border-[#FFC870]/45 bg-[#FFC870]/15 text-[#FFC870]",
-  decided: "border-[#3DDBB5]/45 bg-[#3DDBB5]/15 text-[#3DDBB5]",
+  new: "border-[#7C3AED]/30 bg-[#EDE9FE] text-[#7C3AED]",
+  drafted: "border-[#F59E0B]/40 bg-[#FEF3C7] text-[#B45309]",
+  decided: "border-[#16A34A]/35 bg-[#DCFCE7] text-[#16A34A]",
 };
 
 function formatDate(iso: string): string {
@@ -72,11 +72,11 @@ export function InboxPanel({
   }
 
   return (
-    <section className="flex flex-col rounded-[18px] border border-[#26334F] bg-[#131A2E] shadow-xl">
-      <div className="flex items-center justify-between gap-2 border-b border-[#26334F] px-4 py-3.5">
+    <section className="flex h-full min-h-0 flex-col overflow-hidden rounded-[18px] border border-[#E5E7EB] bg-[#F8F9FC] shadow-sm">
+      <div className="flex flex-none items-center justify-between gap-2 border-b border-[#E5E7EB] bg-[#F8F9FC] px-4 py-3">
         <div>
-          <h2 className="font-display text-base font-semibold text-[#EEF1FB]">Inbox</h2>
-          <p className="text-[13px] uppercase tracking-wider text-[#A3AEC9]">
+          <h2 className="font-display text-base font-semibold text-[#111827]">Inbox</h2>
+          <p className="text-[13px] uppercase tracking-wider text-[#64748B]">
             {loading ? "Loading..." : `${comments.length} items`}
           </p>
         </div>
@@ -87,22 +87,24 @@ export function InboxPanel({
             setFormError(null);
             setFormOpen((v) => !v);
           }}
-          className="inline-flex items-center gap-1.5 rounded-xl bg-[#7C83FF] px-3 py-1.5 text-sm font-semibold text-[#0B1020] transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
+          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[#7C3AED] px-3 py-1.5 text-sm font-semibold text-[#FFFFFF] transition hover:bg-[#6D28D9] disabled:cursor-not-allowed disabled:opacity-50 md:min-h-0"
         >
           {formOpen ? <X className="h-4 w-4" /> : <MessageSquarePlus className="h-4 w-4" />}
-          {formOpen ? "Cancel" : "New"}
+          {formOpen ? "Cancel" : "+ New"}
         </button>
       </div>
 
+      <div className="thin-scrollbar flex-1 min-h-0 overflow-y-auto">
+
       {formOpen && (
-        <form onSubmit={handleSubmit} className="space-y-2.5 border-b border-[#26334F] bg-[#0B1020]/70 p-3.5">
+        <form onSubmit={handleSubmit} className="space-y-2.5 border-b border-[#E5E7EB] bg-[#FFFFFF] p-3.5">
           <div className="space-y-2">
             <select
               aria-label="Follower"
               value={activeHandle}
               disabled={creating}
               onChange={(e) => setFollowerHandle(e.target.value)}
-              className="w-full rounded-xl border border-[#26334F] bg-[#131A2E] px-3 py-2 text-sm text-[#EEF1FB] outline-none focus:border-[#7C83FF]"
+              className="w-full rounded-xl border border-[#E5E7EB] bg-[#FFFFFF] px-3 py-2 text-sm text-[#111827] outline-none focus:border-[#7C3AED]"
             >
               {followers.map((f) => (
                 <option key={f.id} value={f.handle}>
@@ -115,7 +117,7 @@ export function InboxPanel({
               value={platform}
               disabled={creating}
               onChange={(e) => setPlatform(e.target.value)}
-              className="w-full rounded-xl border border-[#26334F] bg-[#131A2E] px-3 py-2 text-sm text-[#EEF1FB] outline-none focus:border-[#7C83FF]"
+              className="w-full rounded-xl border border-[#E5E7EB] bg-[#FFFFFF] px-3 py-2 text-sm text-[#111827] outline-none focus:border-[#7C3AED]"
             >
               <option value="instagram">Instagram</option>
               <option value="instagram_dm">Instagram DM</option>
@@ -131,13 +133,13 @@ export function InboxPanel({
             disabled={creating}
             onChange={(e) => setText(e.target.value)}
             placeholder="Type a new follower comment or DM..."
-            className="w-full rounded-xl border border-[#26334F] bg-[#131A2E] px-3 py-2 text-sm text-[#EEF1FB] placeholder-[#A3AEC9]/60 outline-none focus:border-[#7C83FF]"
+            className="w-full rounded-xl border border-[#E5E7EB] bg-[#FFFFFF] px-3 py-2 text-sm text-[#111827] placeholder-[#64748B]/70 outline-none focus:border-[#7C3AED]"
           />
-          {formError && <p className="text-sm text-[#FFB4BD]">{formError}</p>}
+          {formError && <p className="text-sm text-[#DC2626]">{formError}</p>}
           <button
             type="submit"
             disabled={creating}
-            className="w-full rounded-xl bg-[#7C83FF] py-2 text-sm font-semibold text-[#0B1020] transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
+            className="w-full rounded-xl bg-[#7C3AED] py-2 text-sm font-semibold text-[#FFFFFF] transition hover:bg-[#6D28D9] disabled:cursor-not-allowed disabled:opacity-50"
           >
             {creating ? "Adding..." : "Add to Inbox"}
           </button>
@@ -145,24 +147,24 @@ export function InboxPanel({
       )}
 
       {error && (
-        <div className="m-3 rounded-xl border border-[#FFB4BD]/40 bg-[#3A1620] p-3 text-sm text-[#FFB4BD]">
+        <div className="m-3 rounded-xl border border-[#DC2626]/30 bg-[#FEF2F2] p-3 text-sm text-[#DC2626]">
           {error}
         </div>
       )}
 
-      <div className="divide-y divide-[#26334F]/70">
+      <div className="divide-y divide-[#E5E7EB]">
         {loading ? (
           <div className="space-y-3 p-3">
             {Array.from({ length: 6 }).map((_, idx) => (
-              <div key={idx} className="animate-pulse space-y-2 rounded-xl bg-[#0B1020]/50 p-3">
-                <div className="h-3.5 w-28 rounded bg-[#26334F]" />
-                <div className="h-3.5 w-full rounded bg-[#26334F]/80" />
-                <div className="h-3.5 w-2/3 rounded bg-[#26334F]/60" />
+              <div key={idx} className="animate-pulse space-y-2 rounded-xl bg-[#FFFFFF] p-3">
+                <div className="h-3.5 w-28 rounded bg-[#E5E7EB]" />
+                <div className="h-3.5 w-full rounded bg-[#E5E7EB]/80" />
+                <div className="h-3.5 w-2/3 rounded bg-[#E5E7EB]/60" />
               </div>
             ))}
           </div>
         ) : comments.length === 0 ? (
-          <div className="p-6 text-center text-sm text-[#A3AEC9]">
+          <div className="p-6 text-center text-sm text-[#64748B]">
             No comments in this brand inbox yet.
           </div>
         ) : (
@@ -173,28 +175,28 @@ export function InboxPanel({
                 key={c.comment_id}
                 type="button"
                 onClick={() => onSelectComment(c.comment_id)}
-                className={`w-full px-4 py-4 text-left transition ${
+                className={`min-h-[44px] w-full p-4 text-left transition ${
                   selected
-                    ? "bg-[#7C83FF]/15 ring-1 ring-inset ring-[#7C83FF]/50"
-                    : "hover:bg-[#1A233D]"
+                    ? "bg-[#EDE9FE] ring-1 ring-inset ring-[#7C3AED]/40"
+                    : "hover:bg-[#FFFFFF]"
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <div className="min-w-0 truncate text-sm font-semibold text-[#EEF1FB]">
+                  <div className="min-w-0 truncate text-sm font-semibold text-[#111827]">
                     {c.follower?.display_name ?? "Follower"}
                   </div>
                   <span
                     className={`shrink-0 rounded-full border px-2 py-0.5 text-[13px] font-semibold uppercase ${
-                      STATUS_STYLES[c.status] ?? "border-[#26334F] bg-[#0B1020] text-[#A3AEC9]"
+                      STATUS_STYLES[c.status] ?? "border-[#E5E7EB] bg-[#FFFFFF] text-[#64748B]"
                     }`}
                   >
                     {c.status}
                   </span>
                 </div>
-                <p className="mt-2 break-words text-sm leading-relaxed text-[#A3AEC9]">
+                <p className="mt-2 line-clamp-2 break-words text-sm leading-relaxed text-[#64748B]">
                   {c.text}
                 </p>
-                <div className="mt-2 flex items-center justify-between text-[13px] uppercase tracking-wide text-[#A3AEC9]">
+                <div className="mt-2 flex items-center justify-between text-[13px] uppercase tracking-wide text-[#64748B]">
                   <span>{c.platform}</span>
                   <span>{formatDate(c.created_at)}</span>
                 </div>
@@ -202,6 +204,7 @@ export function InboxPanel({
             );
           })
         )}
+      </div>
       </div>
     </section>
   );

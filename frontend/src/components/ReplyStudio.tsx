@@ -51,12 +51,12 @@ function getInitials(name?: string | null): string {
 
 function PlatformIcon({ platform }: { platform: string }) {
   const p = platform.toLowerCase();
-  if (p === "instagram") return <Instagram className="h-4 w-4 text-[#FF9F6B]" />;
-  if (p === "instagram_dm") return <Mail className="h-4 w-4 text-[#7C83FF]" />;
-  if (p === "x" || p === "twitter") return <Twitter className="h-4 w-4 text-[#EEF1FB]" />;
-  if (p === "youtube") return <Youtube className="h-4 w-4 text-[#FFB4BD]" />;
-  if (p === "tiktok") return <Video className="h-4 w-4 text-[#3DDBB5]" />;
-  return <MessageCircle className="h-4 w-4 text-[#A3AEC9]" />;
+  if (p === "instagram") return <Instagram className="h-4 w-4 text-[#F59E0B]" />;
+  if (p === "instagram_dm") return <Mail className="h-4 w-4 text-[#7C3AED]" />;
+  if (p === "x" || p === "twitter") return <Twitter className="h-4 w-4 text-[#111827]" />;
+  if (p === "youtube") return <Youtube className="h-4 w-4 text-[#DC2626]" />;
+  if (p === "tiktok") return <Video className="h-4 w-4 text-[#16A34A]" />;
+  return <MessageCircle className="h-4 w-4 text-[#64748B]" />;
 }
 
 function formatMemoryMeta(mem: MemoryItem): string[] {
@@ -115,11 +115,11 @@ export function ReplyStudio({
 
   if (!comment) {
     return (
-      <section className="flex min-h-[360px] items-center justify-center rounded-[18px] border border-[#26334F] bg-[#131A2E] p-8 text-center">
-        <p className="text-sm text-[#A3AEC9]">
+      <div className="flex min-h-[240px] items-center justify-center rounded-2xl border border-dashed border-[#E5E7EB] bg-[#F8F9FC] p-6 text-center">
+        <p className="text-sm text-[#64748B]">
           Select a comment from the inbox to open Reply Studio.
         </p>
-      </section>
+      </div>
     );
   }
 
@@ -134,30 +134,30 @@ export function ReplyStudio({
   const memoryUnavailable = compareData?.memory_unavailable ?? false;
 
   return (
-    <section className="space-y-5 rounded-[18px] border border-[#26334F] bg-[#131A2E] p-5 shadow-xl">
+    <div className="space-y-4">
       {/* Comment card with avatar initials + platform icon */}
-      <div className="flex flex-wrap items-start justify-between gap-4 rounded-2xl border border-[#26334F] bg-[#0B1020]/65 p-4">
+      <div className="flex flex-wrap items-start justify-between gap-4 rounded-2xl border border-[#E5E7EB] bg-[#F8F9FC] p-4">
         <div className="flex min-w-0 flex-1 items-start gap-3.5">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#7C83FF]/45 bg-[#7C83FF]/15 font-display text-sm font-bold text-[#EEF1FB]">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#7C3AED]/30 bg-[#EDE9FE] font-display text-sm font-bold text-[#7C3AED]">
             {getInitials(comment.follower?.display_name)}
           </div>
           <div className="min-w-0 flex-1 space-y-1.5">
             <div className="flex flex-wrap items-center gap-2.5">
-              <span className="font-display text-base font-semibold text-[#EEF1FB]">
+              <span className="font-display text-base font-semibold text-[#111827]">
                 {comment.follower?.display_name ?? "Follower"}
               </span>
-              <span className="text-sm text-[#A3AEC9]">
+              <span className="text-sm text-[#64748B]">
                 {comment.follower?.handle ?? ""}
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#26334F] bg-[#131A2E] px-2.5 py-0.5 text-[13px] font-semibold uppercase tracking-wide text-[#A3AEC9]">
+              <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-[#FFFFFF] px-2.5 py-0.5 text-[13px] font-semibold uppercase tracking-wide text-[#64748B]">
                 <PlatformIcon platform={comment.platform} />
                 {comment.platform}
               </span>
-              <span className="rounded-full border border-[#26334F] bg-[#131A2E] px-2.5 py-0.5 text-[13px] font-semibold uppercase text-[#EEF1FB]">
+              <span className="rounded-full border border-[#E5E7EB] bg-[#FFFFFF] px-2.5 py-0.5 text-[13px] font-semibold uppercase text-[#111827]">
                 {comment.status}
               </span>
             </div>
-            <p className="text-sm leading-relaxed text-[#EEF1FB]">{comment.text}</p>
+            <p className="text-sm leading-relaxed text-[#111827]">{comment.text}</p>
           </div>
         </div>
 
@@ -165,7 +165,7 @@ export function ReplyStudio({
           type="button"
           disabled={comparing || submittingDecision}
           onClick={() => onCompare(comment.comment_id)}
-          className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-gradient-to-r from-[#7C83FF] to-[#3DDBB5] px-4 py-2.5 text-sm font-semibold text-[#0B1020] shadow-lg shadow-[#7C83FF]/20 transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
+          className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-[#7C3AED] px-4 py-2.5 text-sm font-semibold text-[#FFFFFF] shadow-sm transition hover:bg-[#6D28D9] disabled:cursor-not-allowed disabled:opacity-50"
         >
           <GitCompare className="h-4 w-4" />
           {comparing ? "Comparing..." : "Compare: Without Memory vs With Memory"}
@@ -173,14 +173,14 @@ export function ReplyStudio({
       </div>
 
       {compareError && (
-        <div className="rounded-xl border border-[#FFB4BD]/40 bg-[#3A1620] p-3.5 text-sm text-[#FFB4BD]">
+        <div className="rounded-xl border border-[#DC2626]/30 bg-[#FEF2F2] p-3.5 text-sm text-[#DC2626]">
           {compareError}
         </div>
       )}
 
       {memoryUnavailable && (
-        <div className="flex items-center gap-2.5 rounded-xl border border-[#FFC870]/45 bg-[#FFC870]/10 p-3.5 text-sm text-[#FFC870]">
-          <AlertTriangle className="h-4 w-4 shrink-0" />
+        <div className="flex items-center gap-2.5 rounded-xl border border-[#F59E0B]/40 bg-[#FEF3C7] p-3.5 text-sm text-[#B45309]">
+          <AlertTriangle className="h-4 w-4 shrink-0 text-[#F59E0B]" />
           <span>
             Hindsight memory is currently unreachable (<code>memory_unavailable=true</code>).
             Showing fallback generic draft without recalled memory.
@@ -194,49 +194,49 @@ export function ReplyStudio({
           {[0, 1].map((idx) => (
             <div
               key={idx}
-              className="animate-pulse space-y-3 rounded-[18px] border border-[#26334F] bg-[#0B1020]/60 p-4"
+              className="animate-pulse space-y-3 rounded-[18px] border border-[#E5E7EB] bg-[#F8F9FC] p-4"
             >
-              <div className="h-4 w-40 rounded bg-[#26334F]" />
-              <div className="h-3.5 w-full rounded bg-[#26334F]/80" />
-              <div className="h-3.5 w-5/6 rounded bg-[#26334F]/70" />
+              <div className="h-4 w-40 rounded bg-[#E5E7EB]" />
+              <div className="h-3.5 w-full rounded bg-[#E5E7EB]/80" />
+              <div className="h-3.5 w-5/6 rounded bg-[#E5E7EB]/70" />
             </div>
           ))}
         </div>
       ) : compareData ? (
         <div className="grid gap-4 md:grid-cols-2">
           {/* Left: Without memory (dashed and dimmed) */}
-          <div className="rounded-[18px] border border-dashed border-[#26334F] bg-[#0B1020]/45 p-4 opacity-75">
+          <div className="rounded-[18px] border border-dashed border-[#E5E7EB] bg-[#F8F9FC] p-4">
             <div className="mb-2.5 flex items-center justify-between gap-2">
-              <span className="text-[13px] font-semibold uppercase tracking-wider text-[#A3AEC9]">
+              <span className="text-[13px] font-semibold uppercase tracking-wider text-[#64748B]">
                 Without memory (generic)
               </span>
-              <span className="text-[13px] uppercase text-[#A3AEC9]">
+              <span className="text-[13px] uppercase text-[#64748B]">
                 {compareData.without_memory.model}
               </span>
             </div>
-            <p className="text-sm leading-relaxed text-[#A3AEC9]">
+            <p className="text-sm leading-relaxed text-[#64748B]">
               {compareData.without_memory.draft_text}
             </p>
           </div>
 
-          {/* Right: With Hindsight memory (2px #3DDBB5 border + soft green glow) */}
+          {/* Right: With Hindsight memory */}
           <motion.div
             key={compareData.with_memory.draft_id}
             initial={{ opacity: 0, y: 10, scale: 0.985 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.28, ease: "easeOut" }}
-            className="rounded-[18px] border-2 border-[#3DDBB5] bg-[#131A2E] p-4 shadow-[0_0_28px_rgba(61,219,181,0.18)]"
+            className="rounded-[18px] border-2 border-[#7C3AED] bg-[#FFFFFF] p-4 shadow-[0_6px_24px_rgba(124,58,237,0.12)]"
           >
             <div className="mb-2.5 flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold uppercase tracking-wider text-[#3DDBB5]">
+              <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold uppercase tracking-wider text-[#7C3AED]">
                 <Sparkles className="h-4 w-4" />
                 With Hindsight memory
               </span>
-              <span className="text-[13px] uppercase text-[#3DDBB5]/80">
+              <span className="text-[13px] uppercase text-[#7C3AED]/80">
                 {compareData.with_memory.model}
               </span>
             </div>
-            <p className="text-sm leading-relaxed text-[#EEF1FB]">
+            <p className="text-sm leading-relaxed text-[#111827]">
               {compareData.with_memory.draft_text}
             </p>
           </motion.div>
@@ -245,42 +245,42 @@ export function ReplyStudio({
         <div
           className={`rounded-[18px] p-4 ${
             comment.latest_draft.used_memory
-              ? "border-2 border-[#3DDBB5] bg-[#131A2E] shadow-[0_0_24px_rgba(61,219,181,0.14)]"
-              : "border border-dashed border-[#26334F] bg-[#0B1020]/45 opacity-85"
+              ? "border-2 border-[#7C3AED] bg-[#FFFFFF] shadow-[0_6px_24px_rgba(124,58,237,0.10)]"
+              : "border border-dashed border-[#E5E7EB] bg-[#F8F9FC]"
           }`}
         >
           <div className="mb-2 flex items-center justify-between gap-2">
-            <span className="text-[13px] font-semibold uppercase tracking-wider text-[#3DDBB5]">
+            <span className="text-[13px] font-semibold uppercase tracking-wider text-[#7C3AED]">
               Latest stored draft (
               {comment.latest_draft.used_memory ? "with memory" : "without memory"})
             </span>
-            <span className="text-[13px] uppercase text-[#A3AEC9]">
+            <span className="text-[13px] uppercase text-[#64748B]">
               Decision: {comment.latest_draft.decision}
             </span>
           </div>
-          <p className="text-sm leading-relaxed text-[#EEF1FB]">
+          <p className="text-sm leading-relaxed text-[#111827]">
             {comment.latest_draft.final_text || comment.latest_draft.draft_text}
           </p>
         </div>
       ) : (
-        <div className="rounded-[18px] border border-dashed border-[#26334F] bg-[#0B1020]/40 p-6 text-center text-sm text-[#A3AEC9]">
+        <div className="rounded-[18px] border border-dashed border-[#E5E7EB] bg-[#F8F9FC] p-6 text-center text-sm text-[#64748B]">
           Click <strong>Compare: Without Memory vs With Memory</strong> to generate side-by-side drafts.
         </div>
       )}
 
-      {/* Memory trail (vertical line with glowing #7C83FF dots) */}
+      {/* Memory trail (vertical line with #7C3AED dots) */}
       {(compareData || comment.latest_draft) && (
-        <div className="rounded-[18px] border border-[#26334F] bg-[#0B1020]/55 p-4">
+        <div className="rounded-[18px] border border-[#E5E7EB] bg-[#F8F9FC] p-4">
           <div className="mb-3 flex items-center gap-2">
-            <Brain className="h-4 w-4 text-[#7C83FF]" />
-            <h3 className="text-[13px] font-semibold uppercase tracking-wider text-[#EEF1FB]">
+            <Brain className="h-4 w-4 text-[#7C3AED]" />
+            <h3 className="text-[13px] font-semibold uppercase tracking-wider text-[#111827]">
               Memory trail ({memoriesToShow.length})
             </h3>
           </div>
           {memoriesToShow.length === 0 ? (
-            <p className="text-sm text-[#A3AEC9]">No memories recalled</p>
+            <p className="text-sm text-[#64748B]">No memories recalled</p>
           ) : (
-            <ul className="relative space-y-3 pl-6 before:absolute before:bottom-2 before:left-2 before:top-2 before:w-px before:bg-[#26334F]">
+            <ul className="relative space-y-3 pl-6 before:absolute before:bottom-2 before:left-2 before:top-2 before:w-px before:bg-[#E5E7EB]">
               {memoriesToShow.map((mem, idx) => {
                 const meta = formatMemoryMeta(mem);
                 const isReferenced = referencedIndices.has(idx);
@@ -289,32 +289,32 @@ export function ReplyStudio({
                     key={mem.id ?? `${idx}-${mem.text.slice(0, 24)}`}
                     className={`relative rounded-xl border p-3 text-sm transition ${
                       isReferenced
-                        ? "border-[#7C83FF] bg-[#7C83FF]/10"
-                        : "border-[#26334F] bg-[#131A2E]"
+                        ? "border-[#7C3AED]/45 bg-[#EDE9FE]"
+                        : "border-[#E5E7EB] bg-[#FFFFFF]"
                     }`}
                   >
                     <span
-                      className={`absolute -left-[21px] top-4 h-2.5 w-2.5 rounded-full bg-[#7C83FF] ${
+                      className={`absolute -left-[21px] top-4 h-2.5 w-2.5 rounded-full bg-[#7C3AED] ${
                         isReferenced
-                          ? "shadow-[0_0_12px_#7C83FF] ring-2 ring-[#7C83FF]/40"
-                          : "shadow-[0_0_8px_rgba(124,131,255,0.75)]"
+                          ? "ring-4 ring-[#EDE9FE]"
+                          : "opacity-75"
                       }`}
                     />
                     <div className="flex items-start justify-between gap-2">
-                      <p className="text-[#EEF1FB]">
-                        <span className="mr-1.5 font-mono text-[13px] text-[#7C83FF]">
+                      <p className="text-[#111827]">
+                        <span className="mr-1.5 font-mono text-[13px] font-semibold text-[#7C3AED]">
                           [{idx}]
                         </span>
                         {mem.text}
                       </p>
                       {isReferenced && (
-                        <span className="shrink-0 rounded-full border border-[#3DDBB5]/50 bg-[#3DDBB5]/15 px-2.5 py-0.5 text-[13px] font-semibold uppercase text-[#3DDBB5]">
+                        <span className="shrink-0 rounded-full border border-[#16A34A]/30 bg-[#DCFCE7] px-2.5 py-0.5 text-[13px] font-semibold uppercase text-[#16A34A]">
                           Referenced
                         </span>
                       )}
                     </div>
                     {meta.length > 0 && (
-                      <p className="mt-1 text-[13px] text-[#A3AEC9]">{meta.join(" · ")}</p>
+                      <p className="mt-1 text-[13px] text-[#64748B]">{meta.join(" · ")}</p>
                     )}
                   </li>
                 );
@@ -326,8 +326,8 @@ export function ReplyStudio({
 
       {/* Why this reply box */}
       {whyText && (
-        <div className="rounded-xl border border-[#7C83FF]/40 bg-[#7C83FF]/10 px-4 py-3 text-sm text-[#EEF1FB]">
-          <span className="text-[13px] font-semibold uppercase tracking-wider text-[#7C83FF]">
+        <div className="rounded-xl border border-[#7C3AED]/25 bg-[#EDE9FE] px-4 py-3 text-sm text-[#111827]">
+          <span className="text-[13px] font-semibold uppercase tracking-wider text-[#7C3AED]">
             Why this reply:{" "}
           </span>
           <span>{whyText}</span>
@@ -337,21 +337,21 @@ export function ReplyStudio({
       {/* Voice lesson chips */}
       {compareData && (
         <div className="space-y-2">
-          <p className="text-[13px] font-semibold uppercase tracking-wider text-[#A3AEC9]">
+          <p className="text-[13px] font-semibold uppercase tracking-wider text-[#64748B]">
             Voice lessons applied
           </p>
           {voiceUnavailable ? (
-            <p className="text-sm text-[#FFC870]">
+            <p className="text-sm text-[#B45309]">
               Voice recall unavailable; drafted with brand tone.
             </p>
           ) : voiceLessons.length === 0 ? (
-            <p className="text-sm text-[#A3AEC9]">No voice lessons recalled yet.</p>
+            <p className="text-sm text-[#64748B]">No voice lessons recalled yet.</p>
           ) : (
             <div className="flex flex-wrap gap-2">
               {voiceLessons.map((lesson, idx) => (
                 <span
                   key={idx}
-                  className="rounded-xl border border-[#7C83FF]/45 bg-[#7C83FF]/15 px-3 py-1 text-sm text-[#EEF1FB]"
+                  className="rounded-xl border border-[#7C3AED]/25 bg-[#EDE9FE] px-3 py-1 text-sm text-[#7C3AED]"
                 >
                   {lesson}
                 </span>
@@ -365,24 +365,24 @@ export function ReplyStudio({
       {lastDecision &&
         lastDecision.comment_id === comment.comment_id &&
         lastDecision.decision === "edited" && (
-          <div className="rounded-[18px] border border-[#7C83FF]/45 bg-[#7C83FF]/10 p-4 text-sm">
+          <div className="rounded-[18px] border border-[#7C3AED]/30 bg-[#EDE9FE] p-4 text-sm">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-[13px] font-semibold uppercase tracking-wider text-[#7C83FF]">
+              <span className="text-[13px] font-semibold uppercase tracking-wider text-[#7C3AED]">
                 Lesson learned from your edit
               </span>
               {lastDecision.voice_lesson_category && (
-                <span className="rounded-full border border-[#7C83FF]/45 bg-[#131A2E] px-2.5 py-0.5 text-[13px] font-semibold uppercase text-[#7C83FF]">
+                <span className="rounded-full border border-[#7C3AED]/30 bg-[#FFFFFF] px-2.5 py-0.5 text-[13px] font-semibold uppercase text-[#7C3AED]">
                   {lastDecision.voice_lesson_category}
                 </span>
               )}
             </div>
             {lastDecision.voice_lesson ? (
-              <p className="mt-1.5 text-[#EEF1FB]">{lastDecision.voice_lesson}</p>
+              <p className="mt-1.5 text-[#111827]">{lastDecision.voice_lesson}</p>
             ) : (
-              <p className="mt-1.5 text-[#A3AEC9]">No clear lesson found</p>
+              <p className="mt-1.5 text-[#64748B]">No clear lesson found</p>
             )}
             {typeof lastDecision.edit_distance === "number" && (
-              <p className="mt-1 text-sm text-[#A3AEC9]">
+              <p className="mt-1 text-sm text-[#64748B]">
                 Normalized edit distance: {lastDecision.edit_distance.toFixed(3)}
               </p>
             )}
@@ -391,10 +391,10 @@ export function ReplyStudio({
 
       {/* Decision controls */}
       {activeDraft && (
-        <div className="space-y-3 border-t border-[#26334F] pt-4">
+        <div className="space-y-3 border-t border-[#E5E7EB] pt-4">
           {editing && (
             <div className="space-y-2">
-              <label className="block text-[13px] font-semibold uppercase tracking-wider text-[#A3AEC9]">
+              <label className="block text-[13px] font-semibold uppercase tracking-wider text-[#64748B]">
                 Edited final reply
               </label>
               <textarea
@@ -403,26 +403,26 @@ export function ReplyStudio({
                 value={editedText}
                 disabled={submittingDecision}
                 onChange={(e) => setEditedText(e.target.value)}
-                className="w-full rounded-xl border border-[#7C83FF]/50 bg-[#0B1020] p-3 text-sm text-[#EEF1FB] outline-none focus:border-[#7C83FF]"
+                className="w-full rounded-xl border border-[#7C3AED]/40 bg-[#FFFFFF] p-3 text-sm text-[#111827] outline-none focus:border-[#7C3AED]"
               />
             </div>
           )}
 
           {decisionError && (
-            <div className="rounded-xl border border-[#FFB4BD]/40 bg-[#3A1620] p-3 text-sm text-[#FFB4BD]">
+            <div className="rounded-xl border border-[#DC2626]/30 bg-[#FEF2F2] p-3 text-sm text-[#DC2626]">
               {decisionError}
             </div>
           )}
 
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <label className="flex items-center gap-2 text-[13px] font-semibold uppercase tracking-wider text-[#A3AEC9]">
+            <label className="flex items-center gap-2 text-[13px] font-semibold uppercase tracking-wider text-[#64748B]">
               <span>Reaction:</span>
               <select
                 aria-label="Follower reaction"
                 value={reaction}
                 disabled={submittingDecision}
                 onChange={(e) => setReaction(e.target.value as FollowerReaction)}
-                className="rounded-xl border border-[#26334F] bg-[#0B1020] px-3 py-1.5 text-sm font-medium normal-case tracking-normal text-[#EEF1FB] outline-none focus:border-[#7C83FF]"
+                className="rounded-xl border border-[#E5E7EB] bg-[#FFFFFF] px-3 py-1.5 text-sm font-medium normal-case tracking-normal text-[#111827] outline-none focus:border-[#7C3AED]"
               >
                 <option value="positive">positive</option>
                 <option value="neutral">neutral</option>
@@ -441,7 +441,7 @@ export function ReplyStudio({
                     follower_reaction: reaction,
                   })
                 }
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#3DDBB5] px-4 py-2 text-sm font-semibold text-[#0B1020] transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#16A34A] px-4 py-2 text-sm font-semibold text-[#FFFFFF] transition hover:bg-[#15803D] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <Check className="h-4 w-4" />
                 Approve
@@ -455,7 +455,7 @@ export function ReplyStudio({
                     setEditedText(activeDraft.draft_text);
                     setEditing(true);
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#FFC870]/45 bg-[#FFC870]/15 px-4 py-2 text-sm font-semibold text-[#FFC870] transition hover:bg-[#FFC870]/25 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#F59E0B]/40 bg-[#FEF3C7] px-4 py-2 text-sm font-semibold text-[#B45309] transition hover:bg-[#FDE68A] disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   <Edit3 className="h-4 w-4" />
                   Edit
@@ -471,7 +471,7 @@ export function ReplyStudio({
                       follower_reaction: reaction,
                     })
                   }
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#FFC870] px-4 py-2 text-sm font-semibold text-[#0B1020] transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#F59E0B] px-4 py-2 text-sm font-semibold text-[#FFFFFF] transition hover:bg-[#D97706] disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   <Check className="h-4 w-4" />
                   Save Edit
@@ -488,7 +488,7 @@ export function ReplyStudio({
                     follower_reaction: reaction,
                   })
                 }
-                className="inline-flex items-center gap-1.5 rounded-xl border border-[#FFB4BD]/40 bg-[#3A1620] px-4 py-2 text-sm font-semibold text-[#FFB4BD] transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[#DC2626]/30 bg-[#FEF2F2] px-4 py-2 text-sm font-semibold text-[#DC2626] transition hover:bg-[#FEE2E2] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <XCircle className="h-4 w-4" />
                 Reject
@@ -497,6 +497,6 @@ export function ReplyStudio({
           </div>
         </div>
       )}
-    </section>
+    </div>
   );
 }

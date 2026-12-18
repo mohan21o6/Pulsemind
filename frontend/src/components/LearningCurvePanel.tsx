@@ -70,86 +70,87 @@ export function LearningCurvePanel({
   }
 
   return (
-    <section className="space-y-4 rounded-[18px] border border-[#26334F] bg-[#131A2E] p-4 shadow-xl">
+    <div className="flex-none space-y-4">
       <div className="space-y-1">
         <div className="flex items-center gap-2">
-          <TrendingUp className="h-4 w-4 text-[#3DDBB5]" />
-          <h2 className="font-display text-base font-semibold text-[#EEF1FB]">
+          <TrendingUp className="h-4 w-4 text-[#16A34A]" />
+          <h2 className="font-display text-base font-semibold text-[#111827]">
             Learning Metrics
           </h2>
         </div>
-        <p className="text-[13px] font-semibold uppercase tracking-wider text-[#3DDBB5]">
+        <p className="text-[13px] font-semibold uppercase tracking-wider text-[#7C3AED]">
           Source: {stats?.source ?? "human"} decisions
         </p>
       </div>
 
       {/* Three real-data KPI tiles */}
       <div className="grid grid-cols-3 gap-2">
-        <div className="rounded-xl border border-[#26334F] bg-[#0B1020]/70 p-2.5">
-          <p className="text-[13px] font-semibold uppercase tracking-wide text-[#A3AEC9]">
+        <div className="rounded-xl border border-[#E5E7EB] bg-[#FFFFFF] p-2.5">
+          <p className="text-[13px] font-semibold uppercase tracking-wide text-[#64748B]">
             Recalled
           </p>
-          <p className="mt-1 font-display text-lg font-bold text-[#7C83FF]">
+          <p className="mt-1 font-display text-lg font-bold text-[#7C3AED]">
             {recalledCount !== null ? recalledCount : "—"}
           </p>
         </div>
-        <div className="rounded-xl border border-[#26334F] bg-[#0B1020]/70 p-2.5">
-          <p className="text-[13px] font-semibold uppercase tracking-wide text-[#A3AEC9]">
+        <div className="rounded-xl border border-[#E5E7EB] bg-[#FFFFFF] p-2.5">
+          <p className="text-[13px] font-semibold uppercase tracking-wide text-[#64748B]">
             Lessons
           </p>
-          <p className="mt-1 font-display text-lg font-bold text-[#3DDBB5]">
+          <p className="mt-1 font-display text-lg font-bold text-[#16A34A]">
             {voiceStats ? voiceStats.total_lessons_learned : "—"}
           </p>
         </div>
-        <div className="rounded-xl border border-[#26334F] bg-[#0B1020]/70 p-2.5">
-          <p className="text-[13px] font-semibold uppercase tracking-wide text-[#A3AEC9]">
+        <div className="rounded-xl border border-[#E5E7EB] bg-[#FFFFFF] p-2.5">
+          <p className="text-[13px] font-semibold uppercase tracking-wide text-[#64748B]">
             Edit Trend
           </p>
-          <p className="mt-1 font-display text-lg font-bold text-[#FF9F6B]">
+          <p className="mt-1 font-display text-lg font-bold text-[#F59E0B]">
             {editTrendText}
           </p>
         </div>
       </div>
 
       {error && (
-        <div className="rounded-xl border border-[#FFB4BD]/40 bg-[#3A1620] p-3 text-sm text-[#FFB4BD]">
+        <div className="rounded-xl border border-[#DC2626]/30 bg-[#FEF2F2] p-3 text-sm text-[#DC2626]">
           {error}
         </div>
       )}
 
       {loading ? (
         <div className="space-y-3">
-          <div className="h-44 animate-pulse rounded-xl bg-[#0B1020]/60" />
-          <div className="h-44 animate-pulse rounded-xl bg-[#0B1020]/60" />
+          <div className="h-44 animate-pulse rounded-xl bg-[#FFFFFF]" />
+          <div className="h-44 animate-pulse rounded-xl bg-[#FFFFFF]" />
         </div>
       ) : !stats || lineData.length === 0 || !hasWithMemoryDecisions ? (
         <div className="space-y-3">
           {lineData.length >= 2 && (
-            <div className="rounded-xl border border-[#26334F] bg-[#0B1020]/60 p-3">
-              <h3 className="mb-2 text-[13px] font-semibold uppercase tracking-wider text-[#A3AEC9]">
+            <div className="rounded-xl border border-[#E5E7EB] bg-[#FFFFFF] p-3">
+              <h3 className="mb-2 text-[13px] font-semibold uppercase tracking-wider text-[#64748B]">
                 Approval Rate / Batch (5)
               </h3>
               <div className="h-44">
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={lineData}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#26334F" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" />
                     <XAxis
                       dataKey="label"
-                      stroke="#A3AEC9"
+                      stroke="#64748B"
                       fontSize={12}
-                      label={{ value: "Batch", position: "insideBottom", offset: -2, fill: "#A3AEC9", fontSize: 11 }}
+                      label={{ value: "Batch", position: "insideBottom", offset: -2, fill: "#64748B", fontSize: 11 }}
                     />
                     <YAxis
                       domain={[0, 100]}
-                      stroke="#A3AEC9"
+                      stroke="#64748B"
                       fontSize={12}
                       unit="%"
-                      label={{ value: "Rate", angle: -90, position: "insideLeft", fill: "#A3AEC9", fontSize: 11 }}
+                      label={{ value: "Rate", angle: -90, position: "insideLeft", fill: "#64748B", fontSize: 11 }}
                     />
                     <Tooltip
                       contentStyle={{
-                        backgroundColor: "#131A2E",
-                        borderColor: "#26334F",
+                        backgroundColor: "#FFFFFF",
+                        borderColor: "#E5E7EB",
+                        color: "#111827",
                         fontSize: "13px",
                       }}
                     />
@@ -158,7 +159,7 @@ export function LearningCurvePanel({
                       type="monotone"
                       dataKey="approvalPct"
                       name="Approval %"
-                      stroke="#3DDBB5"
+                      stroke="#16A34A"
                       strokeWidth={2}
                       dot={{ r: 3 }}
                     />
@@ -168,31 +169,32 @@ export function LearningCurvePanel({
             </div>
           )}
 
-          <div className="rounded-xl border border-dashed border-[#26334F] bg-[#0B1020]/45 p-4 text-center">
-            <p className="text-sm font-semibold text-[#EEF1FB]">
+          <div className="rounded-xl border border-dashed border-[#E5E7EB] bg-[#FFFFFF] p-4 text-center">
+            <p className="text-sm font-semibold text-[#111827]">
               Make more decisions to see the curve
             </p>
-            <p className="mt-1 text-sm text-[#A3AEC9]">
+            <p className="mt-1 text-sm text-[#64748B]">
               No with-memory human decisions recorded for this brand yet.
             </p>
           </div>
         </div>
       ) : (
         <div className="space-y-4">
-          <div className="rounded-xl border border-[#26334F] bg-[#0B1020]/60 p-3">
-            <h3 className="mb-2 text-[13px] font-semibold uppercase tracking-wider text-[#A3AEC9]">
+          <div className="rounded-xl border border-[#E5E7EB] bg-[#FFFFFF] p-3">
+            <h3 className="mb-2 text-[13px] font-semibold uppercase tracking-wider text-[#64748B]">
               Approval Rate / Batch (5)
             </h3>
             <div className="h-44">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={lineData}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#26334F" />
-                  <XAxis dataKey="label" stroke="#A3AEC9" fontSize={12} />
-                  <YAxis domain={[0, 100]} stroke="#A3AEC9" fontSize={12} unit="%" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" />
+                  <XAxis dataKey="label" stroke="#64748B" fontSize={12} />
+                  <YAxis domain={[0, 100]} stroke="#64748B" fontSize={12} unit="%" />
                   <Tooltip
                     contentStyle={{
-                      backgroundColor: "#131A2E",
-                      borderColor: "#26334F",
+                      backgroundColor: "#FFFFFF",
+                      borderColor: "#E5E7EB",
+                      color: "#111827",
                       fontSize: "13px",
                     }}
                   />
@@ -201,7 +203,7 @@ export function LearningCurvePanel({
                     type="monotone"
                     dataKey="approvalPct"
                     name="Approval %"
-                    stroke="#3DDBB5"
+                    stroke="#16A34A"
                     strokeWidth={2}
                     dot={{ r: 3 }}
                   />
@@ -209,7 +211,7 @@ export function LearningCurvePanel({
                     type="monotone"
                     dataKey="editPct"
                     name="Edit %"
-                    stroke="#FFC870"
+                    stroke="#F59E0B"
                     strokeWidth={2}
                     dot={{ r: 3 }}
                   />
@@ -218,26 +220,27 @@ export function LearningCurvePanel({
             </div>
           </div>
 
-          <div className="rounded-xl border border-[#26334F] bg-[#0B1020]/60 p-3">
-            <h3 className="mb-2 text-[13px] font-semibold uppercase tracking-wider text-[#A3AEC9]">
+          <div className="rounded-xl border border-[#E5E7EB] bg-[#FFFFFF] p-3">
+            <h3 className="mb-2 text-[13px] font-semibold uppercase tracking-wider text-[#64748B]">
               No Memory vs Memory (%)
             </h3>
             <div className="h-40">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={barData}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#26334F" />
-                  <XAxis dataKey="mode" stroke="#A3AEC9" fontSize={12} />
-                  <YAxis domain={[0, 100]} stroke="#A3AEC9" fontSize={12} unit="%" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" />
+                  <XAxis dataKey="mode" stroke="#64748B" fontSize={12} />
+                  <YAxis domain={[0, 100]} stroke="#64748B" fontSize={12} unit="%" />
                   <Tooltip
                     contentStyle={{
-                      backgroundColor: "#131A2E",
-                      borderColor: "#26334F",
+                      backgroundColor: "#FFFFFF",
+                      borderColor: "#E5E7EB",
+                      color: "#111827",
                       fontSize: "13px",
                     }}
                   />
                   <Legend wrapperStyle={{ fontSize: "12px" }} />
-                  <Bar dataKey="approvalPct" name="Approval %" fill="#3DDBB5" radius={[6, 6, 0, 0]} />
-                  <Bar dataKey="editPct" name="Edit %" fill="#7C83FF" radius={[6, 6, 0, 0]} />
+                  <Bar dataKey="approvalPct" name="Approval %" fill="#16A34A" radius={[6, 6, 0, 0]} />
+                  <Bar dataKey="editPct" name="Edit %" fill="#7C3AED" radius={[6, 6, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -247,17 +250,17 @@ export function LearningCurvePanel({
 
       {/* Edit Distance & Edit Rate Over Time */}
       {!loading && (
-        <div className="rounded-xl border border-[#26334F] bg-[#0B1020]/60 p-3">
+        <div className="rounded-xl border border-[#E5E7EB] bg-[#FFFFFF] p-3">
           <div className="mb-2 space-y-1">
-            <h3 className="text-[13px] font-semibold uppercase tracking-wider text-[#A3AEC9]">
+            <h3 className="text-[13px] font-semibold uppercase tracking-wider text-[#64748B]">
               Edit Distance &amp; Edit Rate
             </h3>
             {experiment?.results?.rounds?.length ? (
-              <span className="inline-block rounded-full border border-[#FFC870]/45 bg-[#FFC870]/10 px-2.5 py-0.5 text-[13px] font-semibold text-[#FFC870]">
+              <span className="inline-block rounded-full border border-[#F59E0B]/40 bg-[#FEF3C7] px-2.5 py-0.5 text-[13px] font-semibold text-[#B45309]">
                 Simulated reviewer, synthetic data
               </span>
             ) : (
-              <p className="text-[13px] text-[#A3AEC9]">
+              <p className="text-[13px] text-[#64748B]">
                 Human lessons: {voiceStats?.human.lessons_learned ?? 0}
               </p>
             )}
@@ -275,21 +278,22 @@ export function LearningCurvePanel({
                     armBEditRate: Math.round(r.arm_b.edit_rate * 100),
                   }))}
                 >
-                  <CartesianGrid strokeDasharray="3 3" stroke="#26334F" />
-                  <XAxis dataKey="round" stroke="#A3AEC9" fontSize={12} />
-                  <YAxis yAxisId="dist" domain={[0, 1]} stroke="#7C83FF" fontSize={12} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" />
+                  <XAxis dataKey="round" stroke="#64748B" fontSize={12} />
+                  <YAxis yAxisId="dist" domain={[0, 1]} stroke="#7C3AED" fontSize={12} />
                   <YAxis
                     yAxisId="rate"
                     orientation="right"
                     domain={[0, 100]}
-                    stroke="#FFC870"
+                    stroke="#F59E0B"
                     fontSize={12}
                     unit="%"
                   />
                   <Tooltip
                     contentStyle={{
-                      backgroundColor: "#131A2E",
-                      borderColor: "#26334F",
+                      backgroundColor: "#FFFFFF",
+                      borderColor: "#E5E7EB",
+                      color: "#111827",
                       fontSize: "13px",
                     }}
                   />
@@ -300,7 +304,7 @@ export function LearningCurvePanel({
                     type="monotone"
                     dataKey="armAEditDist"
                     name="A Dist"
-                    stroke="#A3AEC9"
+                    stroke="#64748B"
                     strokeWidth={2}
                     dot={{ r: 3 }}
                   />
@@ -310,7 +314,7 @@ export function LearningCurvePanel({
                     type="monotone"
                     dataKey="armBEditDist"
                     name="B Dist"
-                    stroke="#3DDBB5"
+                    stroke="#16A34A"
                     strokeWidth={2.5}
                     dot={{ r: 3 }}
                   />
@@ -319,7 +323,7 @@ export function LearningCurvePanel({
                     type="monotone"
                     dataKey="armAEditRate"
                     name="A Edit%"
-                    stroke="#64748b"
+                    stroke="#94A3B8"
                     strokeDasharray="4 4"
                     strokeWidth={1.5}
                     dot={false}
@@ -329,7 +333,7 @@ export function LearningCurvePanel({
                     type="monotone"
                     dataKey="armBEditRate"
                     name="B Edit%"
-                    stroke="#FFC870"
+                    stroke="#F59E0B"
                     strokeDasharray="4 4"
                     strokeWidth={1.5}
                     dot={false}
@@ -349,21 +353,22 @@ export function LearningCurvePanel({
                     editPct: Math.round(b.edit_rate * 100),
                   }))}
                 >
-                  <CartesianGrid strokeDasharray="3 3" stroke="#26334F" />
-                  <XAxis dataKey="batch" stroke="#A3AEC9" fontSize={12} />
-                  <YAxis yAxisId="dist" domain={[0, 1]} stroke="#7C83FF" fontSize={12} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" />
+                  <XAxis dataKey="batch" stroke="#64748B" fontSize={12} />
+                  <YAxis yAxisId="dist" domain={[0, 1]} stroke="#7C3AED" fontSize={12} />
                   <YAxis
                     yAxisId="rate"
                     orientation="right"
                     domain={[0, 100]}
-                    stroke="#FFC870"
+                    stroke="#F59E0B"
                     fontSize={12}
                     unit="%"
                   />
                   <Tooltip
                     contentStyle={{
-                      backgroundColor: "#131A2E",
-                      borderColor: "#26334F",
+                      backgroundColor: "#FFFFFF",
+                      borderColor: "#E5E7EB",
+                      color: "#111827",
                       fontSize: "13px",
                     }}
                   />
@@ -374,7 +379,7 @@ export function LearningCurvePanel({
                     type="monotone"
                     dataKey="avgEditDist"
                     name="Avg Edit Dist"
-                    stroke="#7C83FF"
+                    stroke="#7C3AED"
                     strokeWidth={2}
                     dot={{ r: 3 }}
                   />
@@ -383,7 +388,7 @@ export function LearningCurvePanel({
                     type="monotone"
                     dataKey="editPct"
                     name="Edit %"
-                    stroke="#FFC870"
+                    stroke="#F59E0B"
                     strokeWidth={2}
                     dot={{ r: 3 }}
                   />
@@ -391,12 +396,12 @@ export function LearningCurvePanel({
               </ResponsiveContainer>
             </div>
           ) : (
-            <div className="flex h-28 items-center justify-center text-center text-sm text-[#A3AEC9]">
+            <div className="flex h-28 items-center justify-center text-center text-sm text-[#64748B]">
               Not enough edited drafts yet.
             </div>
           )}
         </div>
       )}
-    </section>
+    </div>
   );
 }

@@ -6,12 +6,11 @@
   html,
   body,
   #root {
-    height: auto;
-    min-height: 100vh;
-    overflow-y: auto;
+    height: 100%;
+    overflow: hidden;
     font-size: 14px;
-    background-color: #0b1020;
-    color: #eef1fb;
+    background-color: #ffffff;
+    color: #111827;
     font-family: "Inter", system-ui, -apple-system, sans-serif;
   }
 
@@ -24,28 +23,31 @@
 }
 
 .app-bg-glow {
-  background-color: #0b1020;
-  background-image: radial-gradient(
-    ellipse 80% 45% at 50% 0%,
-    rgba(124, 131, 255, 0.16),
-    rgba(61, 219, 181, 0.05) 45%,
-    transparent 75%
-  );
-  background-repeat: no-repeat;
+  background-color: #ffffff;
 }
 
-/* Custom subtle dark scrollbar */
+.thin-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.55) transparent;
+  overscroll-behavior: contain;
+}
+
+/* Custom subtle light scrollbar */
+.thin-scrollbar::-webkit-scrollbar,
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
+.thin-scrollbar::-webkit-scrollbar-track,
 ::-webkit-scrollbar-track {
   background: transparent;
 }
+.thin-scrollbar::-webkit-scrollbar-thumb,
 ::-webkit-scrollbar-thumb {
-  background: rgba(38, 51, 79, 0.9);
+  background: rgba(148, 163, 184, 0.55);
   border-radius: 9999px;
 }
+.thin-scrollbar::-webkit-scrollbar-thumb:hover,
 ::-webkit-scrollbar-thumb:hover {
-  background: #3a4d75;
+  background: rgba(100, 116, 139, 0.8);
 }
