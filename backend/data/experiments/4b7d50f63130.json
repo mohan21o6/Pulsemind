@@ -1,0 +1,185 @@
+{
+  "run_id": "4b7d50f63130",
+  "brand_id": "urbanthread",
+  "status": "completed",
+  "rounds_configured": 2,
+  "comments_per_round": 3,
+  "current_round": 2,
+  "progress_current": 28,
+  "progress_total": 28,
+  "created_at": "2026-12-17T05:50:41.547874",
+  "completed_at": "2026-12-17T06:14:18.860736+00:00",
+  "error": null,
+  "results": {
+    "source": "simulated_reviewer",
+    "label": "Simulated reviewer (LLM judge) on synthetic data, not real customers",
+    "quick_mode": true,
+    "brand_id": "urbanthread",
+    "arm_b_bank_id": "brand-urbanthread-exp-4b7d50f63130-b",
+    "runtime_seconds": 1417.31,
+    "rate_limit_hits": 8,
+    "primary_model": "openai/gpt-oss-120b",
+    "mixed_models": true,
+    "fairness_warning": "MIXED MODELS - not a fair comparison",
+    "model_usage": {
+      "arm_a": {
+        "draft_models": {
+          "openai/gpt-oss-safeguard-20b": 14
+        },
+        "judge_models": {
+          "openai/gpt-oss-safeguard-20b": 14
+        }
+      },
+      "arm_b": {
+        "draft_models": {
+          "openai/gpt-oss-safeguard-20b": 14
+        },
+        "judge_models": {
+          "openai/gpt-oss-safeguard-20b": 14
+        }
+      }
+    },
+    "non_primary_models_used": [
+      "openai/gpt-oss-safeguard-20b"
+    ],
+    "rounds": [
+      {
+        "round": 1,
+        "arm_a": {
+          "count": 3,
+          "approved": 0,
+          "edited": 3,
+          "rejected": 0,
+          "approval_rate": 0.0,
+          "edit_rate": 1.0,
+          "avg_edit_distance": 0.3998
+        },
+        "arm_b": {
+          "count": 3,
+          "approved": 0,
+          "edited": 3,
+          "rejected": 0,
+          "approval_rate": 0.0,
+          "edit_rate": 1.0,
+          "avg_edit_distance": 0.4658
+        }
+      },
+      {
+        "round": 2,
+        "arm_a": {
+          "count": 3,
+          "approved": 2,
+          "edited": 1,
+          "rejected": 0,
+          "approval_rate": 0.6667,
+          "edit_rate": 0.3333,
+          "avg_edit_distance": 0.6869
+        },
+        "arm_b": {
+          "count": 3,
+          "approved": 1,
+          "edited": 2,
+          "rejected": 0,
+          "approval_rate": 0.3333,
+          "edit_rate": 0.6667,
+          "avg_edit_distance": 0.7145
+        }
+      }
+    ],
+    "held_out": {
+      "size": 4,
+      "arm_a": {
+        "before": {
+          "count": 4,
+          "approved": 1,
+          "edited": 3,
+          "rejected": 0,
+          "approval_rate": 0.25,
+          "edit_rate": 0.75,
+          "avg_edit_distance": 0.7095,
+          "phase": "before"
+        },
+        "after": {
+          "count": 4,
+          "approved": 2,
+          "edited": 1,
+          "rejected": 1,
+          "approval_rate": 0.5,
+          "edit_rate": 0.25,
+          "avg_edit_distance": 0.637,
+          "phase": "after"
+        }
+      },
+      "arm_b": {
+        "before": {
+          "count": 4,
+          "approved": 2,
+          "edited": 2,
+          "rejected": 0,
+          "approval_rate": 0.5,
+          "edit_rate": 0.5,
+          "avg_edit_distance": 0.5501,
+          "phase": "before"
+        },
+        "after": {
+          "count": 4,
+          "approved": 3,
+          "edited": 1,
+          "rejected": 0,
+          "approval_rate": 0.75,
+          "edit_rate": 0.25,
+          "avg_edit_distance": 0.5306,
+          "phase": "after"
+        }
+      }
+    },
+    "arm_b_examples": {
+      "round_1": {
+        "comment_id": "ut-c-001",
+        "follower": "Ravi",
+        "draft_text": "Hey Ravi, sorry the Heavyweight Tee feels tight on the shoulders. We\u2019ll send a free size exchange\u2014just let us know the new size and we\u2019ll ship it right away. Thanks for hanging with us!",
+        "why": "Used brand\u2019s warm, concise tone to address sizing issue and offer free exchange.",
+        "memory_refs": [],
+        "referenced_memories": [],
+        "voice_lessons_used": [],
+        "memories_recalled": 0,
+        "decision": "edited",
+        "follower_reaction": "positive",
+        "edit_distance": 0.432,
+        "voice_lesson_learned": "Specify the exact replacement size based on past fit, not a generic free size offer.",
+        "reason": "Missing specific size recommendation and not concise enough per Ravi\u2019s preference."
+      },
+      "round_2": {
+        "comment_id": "ut-c-004",
+        "follower": "Liam O'Connor",
+        "draft_text": "Our tees are $38 because we source 100% organic cotton, use eco\u2011friendly dyes, and hand\u2011craft each piece for lasting quality\u2014something fast\u2011fashion can\u2019t match. We\u2019re all about sustainability and style that lasts.",
+        "why": "Addressing price with brand values, no conflicting memories.",
+        "memory_refs": [],
+        "referenced_memories": [],
+        "voice_lessons_used": [
+          "Specify the exact replacement size based on past fit for sizing replies, rather than offering a generic free size. | When: 2026-12-17 | To improve sizing accuracy for UrbanThread.",
+          "Voice lesson for sizing replies: explain why the chosen size fits better than the previous one. | When: 2026-12-17 | To improve tone in sizing communications.",
+          "Voice lesson for shipping replies: always reference the order number and promise a tracking update by the end of the day. | When: 2026-12-17 | Standardized procedure for shipping inquiries."
+        ],
+        "memories_recalled": 10,
+        "decision": "edited",
+        "follower_reaction": "neutral",
+        "edit_distance": 0.8252,
+        "voice_lesson_learned": "Explain price by detailing material, dye, and labor costs.",
+        "reason": "Draft lacks concrete specifications requested by Liam and is too vague about cost justification."
+      }
+    },
+    "caveats": [
+      "Synthetic data: all brands, followers, and comments are fictional demo data, not real customer interactions.",
+      "Simulated reviewer: decisions and follower reactions come from a Groq LLM judge evaluating hidden rules, not real human operators or real followers.",
+      "Small sample size: 30 training comments and 10 held-out comments per arm.",
+      "Single run: results reflect one execution with LLM sampling variance and asynchronous Hindsight consolidation timing; metrics are unsmoothed and unfiltered."
+    ]
+  },
+  "caveats": [
+    "Synthetic data: all brands, followers, and comments are fictional demo data, not real customer interactions.",
+    "Simulated reviewer: decisions and follower reactions come from a Groq LLM judge evaluating hidden rules, not real human operators or real followers.",
+    "Small sample size: 30 training comments and 10 held-out comments per arm.",
+    "Single run: results reflect one execution with LLM sampling variance and asynchronous Hindsight consolidation timing; metrics are unsmoothed and unfiltered."
+  ]
+}

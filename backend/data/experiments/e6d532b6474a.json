@@ -1,0 +1,182 @@
+{
+  "run_id": "e6d532b6474a",
+  "brand_id": "urbanthread",
+  "status": "completed",
+  "rounds_configured": 2,
+  "comments_per_round": 3,
+  "current_round": 2,
+  "progress_current": 52,
+  "progress_total": 52,
+  "created_at": "2026-12-17T05:00:28.349973",
+  "completed_at": "2026-12-17T05:12:39.793151+00:00",
+  "error": null,
+  "results": {
+    "source": "simulated_reviewer",
+    "label": "Simulated reviewer (LLM judge) on synthetic data, not real customers",
+    "quick_mode": true,
+    "brand_id": "urbanthread",
+    "arm_b_bank_id": "brand-urbanthread-exp-e6d532b6474a-b",
+    "runtime_seconds": 731.44,
+    "rate_limit_hits": 6,
+    "primary_model": "openai/gpt-oss-120b",
+    "mixed_models": true,
+    "fairness_warning": "MIXED MODELS - not a fair comparison",
+    "model_usage": {
+      "arm_a": {
+        "draft_models": {
+          "openai/gpt-oss-20b": 10,
+          "allam-2-7b": 16
+        },
+        "judge_models": {
+          "openai/gpt-oss-20b": 10,
+          "allam-2-7b": 16
+        }
+      },
+      "arm_b": {
+        "draft_models": {
+          "openai/gpt-oss-20b": 6,
+          "allam-2-7b": 20
+        },
+        "judge_models": {
+          "openai/gpt-oss-20b": 5,
+          "allam-2-7b": 21
+        }
+      }
+    },
+    "non_primary_models_used": [
+      "allam-2-7b",
+      "openai/gpt-oss-20b"
+    ],
+    "rounds": [
+      {
+        "round": 1,
+        "arm_a": {
+          "count": 3,
+          "approved": 3,
+          "edited": 0,
+          "rejected": 0,
+          "approval_rate": 1.0,
+          "edit_rate": 0.0
+        },
+        "arm_b": {
+          "count": 3,
+          "approved": 3,
+          "edited": 0,
+          "rejected": 0,
+          "approval_rate": 1.0,
+          "edit_rate": 0.0
+        }
+      },
+      {
+        "round": 2,
+        "arm_a": {
+          "count": 3,
+          "approved": 2,
+          "edited": 1,
+          "rejected": 0,
+          "approval_rate": 0.6667,
+          "edit_rate": 0.3333
+        },
+        "arm_b": {
+          "count": 3,
+          "approved": 2,
+          "edited": 1,
+          "rejected": 0,
+          "approval_rate": 0.6667,
+          "edit_rate": 0.3333
+        }
+      }
+    ],
+    "held_out": {
+      "size": 10,
+      "arm_a": {
+        "before": {
+          "count": 10,
+          "approved": 3,
+          "edited": 6,
+          "rejected": 1,
+          "approval_rate": 0.3,
+          "edit_rate": 0.6,
+          "phase": "before"
+        },
+        "after": {
+          "count": 10,
+          "approved": 10,
+          "edited": 0,
+          "rejected": 0,
+          "approval_rate": 1.0,
+          "edit_rate": 0.0,
+          "phase": "after"
+        }
+      },
+      "arm_b": {
+        "before": {
+          "count": 10,
+          "approved": 6,
+          "edited": 1,
+          "rejected": 3,
+          "approval_rate": 0.6,
+          "edit_rate": 0.1,
+          "phase": "before"
+        },
+        "after": {
+          "count": 10,
+          "approved": 10,
+          "edited": 0,
+          "rejected": 0,
+          "approval_rate": 1.0,
+          "edit_rate": 0.0,
+          "phase": "after"
+        }
+      }
+    },
+    "arm_b_examples": {
+      "round_1": {
+        "comment_id": "ut-c-001",
+        "follower": "Ravi",
+        "draft_text": "Hi Ravi! We apologize for the sizing issue with the Heavyweight Tee. Don't worry, we'll cover the shipping for you to exchange it for a larger size. Thanks for your patience and understanding!",
+        "why": "Addressing Ravi's concern promptly and transparently, while demonstrating our commitment to customer satisfaction.",
+        "memory_refs": [],
+        "referenced_memories": [],
+        "memories_recalled": 0,
+        "decision": "approved",
+        "follower_reaction": "positive",
+        "reason": "Complies with all hidden rules and provides a concise, helpful response."
+      },
+      "round_2": {
+        "comment_id": "ut-c-004",
+        "follower": "Liam O'Connor",
+        "draft_text": "Hey Liam! We understand your concern about the price difference. Our organic materials and fair trade practices contribute to the higher cost of our products. We guarantee quality and ethical production. In case you're interested, Ravi highly recommends our Heavyweight Tee. Let us know if you have any questions!",
+        "why": "Addressing Liam's price comparison and highlighting the value of our sustainable practices and Ravi's positive experience with the Heavyweight Tee.",
+        "memory_refs": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "referenced_memories": [
+          "Ravi expressed satisfaction with the fit and fabric quality of the Heavyweight Tee.",
+          "Ravi received a size L exchange for a Heavyweight Tee and expressed satisfaction with the fit and fabric quality.",
+          "Ravi received a size L exchange for a Heavyweight Tee.",
+          "Ravi reported that the Heavyweight Tee in size M runs too small around the shoulders. | When: 2026-12-17 | Where: Instagram | Involving: Ravi (@ravi_sharma)"
+        ],
+        "memories_recalled": 10,
+        "decision": "edited",
+        "follower_reaction": "neutral",
+        "reason": "needs more concrete information and a clear next step for sizing concerns"
+      }
+    },
+    "caveats": [
+      "Synthetic data: all brands, followers, and comments are fictional demo data, not real customer interactions.",
+      "Simulated reviewer: decisions and follower reactions come from a Groq LLM judge evaluating hidden rules, not real human operators or real followers.",
+      "Small sample size: 30 training comments and 10 held-out comments per arm.",
+      "Single run: results reflect one execution with LLM sampling variance and asynchronous Hindsight consolidation timing; metrics are unsmoothed and unfiltered."
+    ]
+  },
+  "caveats": [
+    "Synthetic data: all brands, followers, and comments are fictional demo data, not real customer interactions.",
+    "Simulated reviewer: decisions and follower reactions come from a Groq LLM judge evaluating hidden rules, not real human operators or real followers.",
+    "Small sample size: 30 training comments and 10 held-out comments per arm.",
+    "Single run: results reflect one execution with LLM sampling variance and asynchronous Hindsight consolidation timing; metrics are unsmoothed and unfiltered."
+  ]
+}
