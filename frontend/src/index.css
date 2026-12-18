@@ -4,7 +4,11 @@
 
 @layer base {
   html,
-  body {
+  body,
+  #root {
+    height: auto;
+    min-height: 100vh;
+    overflow-y: auto;
     font-size: 14px;
     background-color: #0b1020;
     color: #eef1fb;

@@ -280,7 +280,7 @@ export function ReplyStudio({
           {memoriesToShow.length === 0 ? (
             <p className="text-sm text-[#A3AEC9]">No memories recalled</p>
           ) : (
-            <ul className="relative max-h-56 space-y-3 overflow-y-auto pl-6 pr-1 before:absolute before:bottom-2 before:left-2 before:top-2 before:w-px before:bg-[#26334F]">
+            <ul className="relative space-y-3 pl-6 before:absolute before:bottom-2 before:left-2 before:top-2 before:w-px before:bg-[#26334F]">
               {memoriesToShow.map((mem, idx) => {
                 const meta = formatMemoryMeta(mem);
                 const isReferenced = referencedIndices.has(idx);

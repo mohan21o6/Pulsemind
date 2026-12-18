@@ -361,17 +361,15 @@ export default function App() {
     null;
 
   return (
-    <div className="app-bg-glow min-h-screen overflow-x-hidden text-[#EEF1FB] min-[900px]:flex min-[900px]:h-screen min-[900px]:flex-col min-[900px]:overflow-hidden">
-      <div className="shrink-0">
-        <TopBar
-          brands={brands}
-          selectedBrandId={selectedBrandId}
-          onSelectBrand={handleSelectBrand}
-          onResetDemo={handleResetDemo}
-          resetting={resettingDemo}
-          disabled={comparing || submittingDecision}
-        />
-      </div>
+    <div className="app-bg-glow min-h-screen text-[#EEF1FB]">
+      <TopBar
+        brands={brands}
+        selectedBrandId={selectedBrandId}
+        onSelectBrand={handleSelectBrand}
+        onResetDemo={handleResetDemo}
+        resetting={resettingDemo}
+        disabled={comparing || submittingDecision}
+      />
 
       {toast && (
         <div className="fixed bottom-5 right-5 z-50 flex items-center gap-2 rounded-xl border border-[#3DDBB5]/50 bg-[#131A2E] px-4 py-2.5 text-sm font-medium text-[#3DDBB5] shadow-2xl">
@@ -380,16 +378,16 @@ export default function App() {
         </div>
       )}
 
-      <main className="mx-auto flex w-full max-w-[1520px] flex-col gap-5 px-4 py-5 sm:px-6 min-[900px]:min-h-0 min-[900px]:flex-1">
+      <main className="mx-auto w-full max-w-[1520px] space-y-5 px-4 py-5 sm:px-6">
         {bootError && (
-          <div className="shrink-0 rounded-xl border border-[#FFB4BD]/40 bg-[#3A1620] p-4 text-sm text-[#FFB4BD]">
+          <div className="rounded-xl border border-[#FFB4BD]/40 bg-[#3A1620] p-4 text-sm text-[#FFB4BD]">
             {bootError}
           </div>
         )}
 
-        <div className="grid grid-cols-1 gap-5 min-[900px]:min-h-0 min-[900px]:flex-1 min-[900px]:grid-cols-[280px_minmax(0,1fr)_320px]">
-          {/* Left column: Inbox (280px on >=900px, full height, internal scroll) */}
-          <div className="min-w-0 min-[900px]:h-full min-[900px]:min-h-0">
+        <div className="grid grid-cols-1 gap-5 min-[900px]:grid-cols-[280px_minmax(0,1fr)_320px] min-[900px]:items-start">
+          {/* Left column: Inbox (280px sticky on >=900px; 2nd when stacked <900px) */}
+          <div className="order-2 min-w-0 min-[900px]:sticky min-[900px]:top-[80px] min-[900px]:order-1">
             <InboxPanel
               comments={comments}
               followers={followers}
@@ -402,8 +400,8 @@ export default function App() {
             />
           </div>
 
-          {/* Middle column: Reply Studio + Experiment + Memory Explorer (independent scroll on >=900px) */}
-          <div className="min-w-0 space-y-5 min-[900px]:h-full min-[900px]:min-h-0 min-[900px]:overflow-y-auto min-[900px]:pr-1">
+          {/* Center column: Reply Studio + Experiment + Memory Explorer (1st when stacked <900px) */}
+          <div className="order-1 min-w-0 space-y-5 min-[900px]:order-2">
             <ReplyStudio
               comment={selectedComment}
               compareData={compareData}
@@ -436,26 +434,22 @@ export default function App() {
             />
           </div>
 
-          {/* Right column: KPI tiles + learning curve + growing Voice Lessons (320px on >=900px) */}
-          <div className="flex min-w-0 flex-col gap-5 min-[900px]:h-full min-[900px]:min-h-0">
-            <div className="shrink-0">
-              <LearningCurvePanel
-                stats={stats}
-                voiceStats={voiceStats}
-                experiment={experiment}
-                recalledCount={recalledCount}
-                loading={statsLoading}
-                error={statsError}
-              />
-            </div>
+          {/* Right column: KPI tiles + learning curve + Voice Lessons (320px sticky on >=900px; 3rd when stacked <900px) */}
+          <div className="order-3 min-w-0 space-y-5 min-[900px]:sticky min-[900px]:top-[80px]">
+            <LearningCurvePanel
+              stats={stats}
+              voiceStats={voiceStats}
+              experiment={experiment}
+              recalledCount={recalledCount}
+              loading={statsLoading}
+              error={statsError}
+            />
 
-            <div className="min-w-0 min-[900px]:flex min-[900px]:min-h-0 min-[900px]:flex-1 min-[900px]:flex-col">
-              <VoiceLessonsPanel
-                brandId={selectedBrandId}
-                data={voiceLessons}
-                loading={voiceLessonsLoading}
-              />
-            </div>
+            <VoiceLessonsPanel
+              brandId={selectedBrandId}
+              data={voiceLessons}
+              loading={voiceLessonsLoading}
+            />
           </div>
         </div>
       </main>

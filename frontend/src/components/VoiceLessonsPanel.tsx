@@ -17,15 +17,11 @@ export function VoiceLessonsPanel({
   const lessons = data?.lessons ?? [];
 
   return (
-    <section
-      className={`flex flex-col overflow-hidden rounded-[18px] border border-[#26334F] bg-[#131A2E] shadow-xl ${
-        open ? "min-[900px]:min-h-0 min-[900px]:flex-1" : ""
-      }`}
-    >
+    <section className="rounded-[18px] border border-[#26334F] bg-[#131A2E] shadow-xl">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="flex w-full shrink-0 items-center justify-between gap-2 px-4 py-3.5 text-left transition hover:bg-[#1A233D]"
+        className="flex w-full items-center justify-between gap-2 px-4 py-3.5 text-left transition hover:bg-[#1A233D]"
       >
         <div className="flex min-w-0 items-center gap-2">
           {open ? (
@@ -44,7 +40,7 @@ export function VoiceLessonsPanel({
       </button>
 
       {open && (
-        <div className="flex flex-col border-t border-[#26334F] p-4 min-[900px]:min-h-0 min-[900px]:flex-1">
+        <div className="border-t border-[#26334F] p-4">
           {loading ? (
             <div className="h-16 animate-pulse rounded-xl bg-[#0B1020]/60" />
           ) : data?.voice_unavailable ? (
@@ -56,7 +52,7 @@ export function VoiceLessonsPanel({
               No voice lessons retained for this brand yet. Edit a draft in Reply Studio to teach it a rule.
             </p>
           ) : (
-            <ul className="max-h-64 space-y-2.5 overflow-y-auto pr-1 min-[900px]:max-h-none min-[900px]:min-h-0 min-[900px]:flex-1">
+            <ul className="space-y-2.5">
               {lessons.map((item, idx) => (
                 <li
                   key={item.id ?? `${idx}-${item.text.slice(0, 20)}`}

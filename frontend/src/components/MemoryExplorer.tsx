@@ -95,7 +95,7 @@ export function MemoryExplorer({
           ) : hasSearched && results.length === 0 ? (
             <p className="text-sm text-[#A3AEC9]">No memories recalled for that query.</p>
           ) : results.length > 0 ? (
-            <ul className="max-h-72 space-y-2.5 overflow-y-auto pr-1">
+            <ul className="space-y-2.5">
               {results.map((item, idx) => (
                 <li
                   key={item.id ?? `${idx}-${item.text.slice(0, 20)}`}

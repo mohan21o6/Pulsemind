@@ -55,7 +55,7 @@ export function ExperimentPanel({
   const caveats = experiment?.caveats ?? experiment?.results?.caveats ?? [];
 
   return (
-    <section className="overflow-hidden rounded-[18px] border border-[#26334F] bg-[#131A2E] shadow-xl">
+    <section className="rounded-[18px] border border-[#26334F] bg-[#131A2E] shadow-xl">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
