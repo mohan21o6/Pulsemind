@@ -72,8 +72,8 @@ export function InboxPanel({
   }
 
   return (
-    <section className="flex flex-col rounded-[18px] border border-[#26334F] bg-[#131A2E] shadow-xl">
-      <div className="flex items-center justify-between gap-2 border-b border-[#26334F] px-4 py-3.5">
+    <section className="flex flex-col overflow-hidden rounded-[18px] border border-[#26334F] bg-[#131A2E] shadow-xl min-[900px]:h-full min-[900px]:min-h-0">
+      <div className="flex shrink-0 items-center justify-between gap-2 border-b border-[#26334F] px-4 py-3.5">
         <div>
           <h2 className="font-display text-base font-semibold text-[#EEF1FB]">Inbox</h2>
           <p className="text-[13px] uppercase tracking-wider text-[#A3AEC9]">
@@ -150,7 +150,7 @@ export function InboxPanel({
         </div>
       )}
 
-      <div className="max-h-[760px] divide-y divide-[#26334F]/70 overflow-y-auto">
+      <div className="max-h-[480px] divide-y divide-[#26334F]/70 overflow-y-auto min-[900px]:max-h-none min-[900px]:min-h-0 min-[900px]:flex-1">
         {loading ? (
           <div className="space-y-3 p-3">
             {Array.from({ length: 6 }).map((_, idx) => (
@@ -173,7 +173,7 @@ export function InboxPanel({
                 key={c.comment_id}
                 type="button"
                 onClick={() => onSelectComment(c.comment_id)}
-                className={`w-full px-4 py-3.5 text-left transition ${
+                className={`w-full px-4 py-4 text-left transition ${
                   selected
                     ? "bg-[#7C83FF]/15 ring-1 ring-inset ring-[#7C83FF]/50"
                     : "hover:bg-[#1A233D]"
@@ -191,7 +191,7 @@ export function InboxPanel({
                     {c.status}
                   </span>
                 </div>
-                <p className="mt-1.5 line-clamp-2 text-sm leading-snug text-[#A3AEC9]">
+                <p className="mt-2 break-words text-sm leading-relaxed text-[#A3AEC9]">
                   {c.text}
                 </p>
                 <div className="mt-2 flex items-center justify-between text-[13px] uppercase tracking-wide text-[#A3AEC9]">

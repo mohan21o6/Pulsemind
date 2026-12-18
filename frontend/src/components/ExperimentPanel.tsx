@@ -1,4 +1,4 @@
-import { AlertTriangle, FlaskConical, Play } from "lucide-react";
+import { AlertTriangle, ChevronDown, ChevronRight, FlaskConical, Play } from "lucide-react";
 import { useState } from "react";
 import {
   CartesianGrid,
@@ -34,6 +34,7 @@ export function ExperimentPanel({
   error,
   onStart,
 }: ExperimentPanelProps) {
+  const [open, setOpen] = useState(false);
   const [quickMode, setQuickMode] = useState(true);
   const isRunning =
     experiment?.status === "queued" || experiment?.status === "running";
@@ -54,47 +55,66 @@ export function ExperimentPanel({
   const caveats = experiment?.caveats ?? experiment?.results?.caveats ?? [];
 
   return (
-    <section className="rounded-[18px] border border-[#26334F] bg-[#131A2E] p-5 shadow-xl">
-      <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <div className="flex flex-wrap items-center gap-2.5">
-            <FlaskConical className="h-4 w-4 text-[#7C83FF]" />
-            <h2 className="font-display text-base font-semibold text-[#EEF1FB]">
-              Learning Experiment
-            </h2>
-            <span className="rounded-full border border-[#FFC870]/45 bg-[#FFC870]/10 px-2.5 py-0.5 text-[13px] font-semibold text-[#FFC870]">
-              Simulated reviewer, synthetic data
-            </span>
+    <section className="overflow-hidden rounded-[18px] border border-[#26334F] bg-[#131A2E] shadow-xl">
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        className="flex w-full flex-wrap items-center justify-between gap-2 px-5 py-3.5 text-left transition hover:bg-[#1A233D]"
+      >
+        <div className="flex flex-wrap items-center gap-2.5">
+          {open ? (
+            <ChevronDown className="h-4 w-4 text-[#A3AEC9]" />
+          ) : (
+            <ChevronRight className="h-4 w-4 text-[#A3AEC9]" />
+          )}
+          <FlaskConical className="h-4 w-4 text-[#7C83FF]" />
+          <h2 className="font-display text-base font-semibold text-[#EEF1FB]">
+            Learning Experiment
+          </h2>
+          <span className="rounded-full border border-[#FFC870]/45 bg-[#FFC870]/10 px-2.5 py-0.5 text-[13px] font-semibold text-[#FFC870]">
+            Simulated reviewer, synthetic data
+          </span>
+        </div>
+        <span className="text-[13px] uppercase tracking-wider text-[#A3AEC9]">
+          {experiment
+            ? `Run ${experiment.run_id} (${experiment.status})`
+            : open
+            ? "Collapse"
+            : "Expand A/B runner"}
+        </span>
+      </button>
+
+      {open && (
+        <div className="border-t border-[#26334F] p-5">
+          <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
+            <p className="text-sm text-[#A3AEC9]">
+              Two-arm A/B run on <code>{brandId || "—"}</code>: Arm A (no memory) vs Arm B
+              (isolated Hindsight bank learning from outcomes only).
+            </p>
+
+            <div className="flex flex-wrap items-center gap-3">
+              <label className="inline-flex cursor-pointer items-center gap-2 text-sm text-[#EEF1FB]">
+                <input
+                  type="checkbox"
+                  checked={quickMode}
+                  disabled={starting || isRunning}
+                  onChange={(e) => setQuickMode(e.target.checked)}
+                  className="h-4 w-4 rounded border-[#26334F] bg-[#0B1020] text-[#7C83FF] focus:ring-[#7C83FF]"
+                />
+                Quick mode (2×3)
+              </label>
+
+              <button
+                type="button"
+                disabled={starting || isRunning || !brandId}
+                onClick={() => onStart(quickMode)}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#7C83FF] px-4 py-2 text-sm font-semibold text-[#0B1020] transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                <Play className="h-4 w-4" />
+                {starting ? "Starting..." : isRunning ? "Running..." : "Start Experiment"}
+              </button>
+            </div>
           </div>
-          <p className="mt-1 text-sm text-[#A3AEC9]">
-            Two-arm A/B run on <code>{brandId || "—"}</code>: Arm A (no memory) vs Arm B
-            (isolated Hindsight bank learning from outcomes only).
-          </p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-3">
-          <label className="inline-flex cursor-pointer items-center gap-2 text-sm text-[#EEF1FB]">
-            <input
-              type="checkbox"
-              checked={quickMode}
-              disabled={starting || isRunning}
-              onChange={(e) => setQuickMode(e.target.checked)}
-              className="h-4 w-4 rounded border-[#26334F] bg-[#0B1020] text-[#7C83FF] focus:ring-[#7C83FF]"
-            />
-            Quick mode (2×3)
-          </label>
-
-          <button
-            type="button"
-            disabled={starting || isRunning || !brandId}
-            onClick={() => onStart(quickMode)}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#7C83FF] px-4 py-2 text-sm font-semibold text-[#0B1020] transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            <Play className="h-4 w-4" />
-            {starting ? "Starting..." : isRunning ? "Running..." : "Start Experiment"}
-          </button>
-        </div>
-      </div>
 
       {experiment?.results?.mixed_models && (
         <div className="mb-4 flex items-start gap-2.5 rounded-xl border border-[#FFC870]/45 bg-[#FFC870]/10 p-3.5 text-sm text-[#FFC870]">
@@ -267,6 +287,8 @@ export function ExperimentPanel({
               </ul>
             </div>
           )}
+        </div>
+      )}
         </div>
       )}
     </section>
