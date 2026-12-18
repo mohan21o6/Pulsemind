@@ -2,6 +2,17 @@
 
 > **Other tools reply. PulseMind learns which replies work, from every outcome, and shows the numbers.**
 
+## Links
+
+| Resource | Link |
+| --- | --- |
+| GitHub Repository | https://github.com/mohan21o6/Pulsemind |
+| Live Demo | [TODO: add live demo URL] |
+| Demo Video | [TODO: add demo video URL] |
+| Article | [TODO: add published article URL] |
+| Social Post | [TODO: add social post URL] |
+| Submission Package | [submission/SUBMISSION.md](submission/SUBMISSION.md) |
+
 ## Problem & Solution
 
 Social media teams and creators answer hundreds of comments and DMs with generic templates, repeating past sizing, shipping, and tone mistakes because replies have no memory across sessions.
@@ -53,16 +64,18 @@ flowchart LR
 
 ## Screenshots
 
-- `docs/reply-studio.png` *(placeholder: Reply Studio side-by-side comparison & Memory trail)*
-- `docs/learning-curve.png` *(placeholder: Learning Metrics & Edit Distance over time)*
-- `docs/experiment-ab.png` *(placeholder: Simulated A/B Learning Experiment)*
+[TODO: add UI screenshots to `docs/` (no screenshot image files are in `docs/` yet) and embed them here with relative paths.]
+
+## Band AI Desktop
+
+[TODO: describe how Band AI desktop was used, add screenshot]
 
 ## Honest Limitations
 
 - **Synthetic data**: `UrbanThread` and `BrewBox` followers, comments, and historical decisions are fictional synthetic demo data.
 - **Simulated reviewer**: The A/B experiment uses a Groq LLM judge evaluating a hidden rulebook—not real human operators or real followers.
 - **Small sample experiments**: Standard runs use `6x5` (`30` training + `10` held-out); quick mode uses `2x3` (`6` training + `4` held-out). Single-run LLM variance applies.
-- **Groq free-tier rate limits**: Free-tier daily quotas (`100` RPD on `openai/gpt-oss-120b` / fallback models) can trigger fallback models mid-run; runs that use non-primary models are explicitly flagged `"MIXED MODELS - not a fair comparison"`.
+- **Groq free-tier rate limits**: Free-tier daily quotas (`100` RPD on `openai/gpt-oss-120b` / fallback models) can trigger fallback models mid-run; runs that use non-primary models are explicitly flagged `"MIXED MODELS - not a fair comparison"` and are inconclusive.
 - **No live social APIs yet**: Comments are seeded or added manually (`POST /brands/{brand_id}/comments`); live connectors are on the roadmap.
 - **Render free-tier caveats**: Render free disks are ephemeral (SQLite resets on redeploy/restart; startup seeds empty tables idempotently without auto-running Hindsight backfill—use **Demo Reset** or `POST /brands/{brand_id}/memory/backfill` after cold start) and free instances cold-start slowly.
 
