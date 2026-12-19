@@ -5,7 +5,7 @@
 | Resource | Link |
 | --- | --- |
 | GitHub repo | https://github.com/mohan21o6/Pulsemind |
-| Live demo | [TODO: add Vercel link] |
+| Live demo | [https://pulsemind-coral.vercel.app] |
 | Demo video | [TODO: add video link] |
 | Article | [TODO: add article link] |
 | Social post | [TODO: add post link] |
