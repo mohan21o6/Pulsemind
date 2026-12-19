@@ -2,35 +2,31 @@
 
 > **Other tools reply. PulseMind learns which replies work, from every outcome, and shows the numbers.**
 
-## Links
-
 | Resource | Link |
 | --- | --- |
-| GitHub Repository | https://github.com/mohan21o6/Pulsemind |
-| Live Demo | [TODO: add live demo URL] |
-| Demo Video | [TODO: add demo video URL] |
-| Article | [TODO: add published article URL] |
-| Social Post | [TODO: add social post URL] |
-| Submission Package | [submission/SUBMISSION.md](submission/SUBMISSION.md) |
+| GitHub repo | https://github.com/mohan21o6/Pulsemind |
+| Live demo | [TODO: add Vercel link] |
+| Demo video | [TODO: add video link] |
+| Article | [TODO: add article link] |
+| Social post | [TODO: add post link] |
 
-## Problem & Solution
+## Problem & Overview
 
-Social media teams and creators answer hundreds of comments and DMs with generic templates, repeating past sizing, shipping, and tone mistakes because replies have no memory across sessions.
+Social media teams and creators answer hundreds of comments and DMs with stateless templates, repeating past sizing, shipping, and tone mistakes because replies have no memory across sessions.
 
 PulseMind pairs **persistent, brand-isolated memory** ([Hindsight](https://hindsight.ai/oss)) with **Groq LLM drafting**, a **self-evaluation feedback loop**, and **voice learning from human edits**—and tracks approval rate, edit rate, and normalized edit distance over time.
 
-## How Hindsight Is Used
+## How Hindsight Memory Is Used
 
-- **Tenant isolation**: One Hindsight memory bank per brand (`brand-<brand_id>`). Switching brands never crosses banks.
-- **Retain**:
-  - Historical backfill (`POST /brands/{brand_id}/memory/backfill`) stores brand voice, past interactions, and outcomes.
-  - Decision outcomes (`POST /drafts/{draft_id}/decision`) retain approvals, edits, and rejected failures (`FAILURE TO AVOID ...`).
-  - Voice lessons from edits (`app/voice.py`) extract a concise style rule on non-trivial edits (`similarity <= 0.95`), dedupe/reinforce against existing lessons, and retain with `metadata={"type": "voice_lesson", "category", "applies_to"}`.
-- **Recall**:
-  - Two separate Hindsight recalls per memory-assisted draft: (1) follower history & past outcomes, and (2) brand voice edit lessons (capped at 5; follower facts override general style rules).
-  - Memory Explorer (`GET /brands/{brand_id}/memory/search`) and `GET /brands/{brand_id}/voice/lessons` query the brand's Hindsight bank directly.
-- **Reflect**: Wrapped in `app/memory.py` (`reflect(brand_id, question)`) via `areflect` for bank-level synthesis.
-- **Self-evaluation & voice loop**: Every operator approval, edit, or rejection feeds back into Hindsight so future drafts cite specific memories (`why`, `memory_refs`) and reduce edit rate and edit distance.
+- **Tenant isolation**: One Hindsight memory bank per brand (`brand-<brand_id>` via `_bank_id` and `ensure_bank` in `backend/app/memory.py`). Switching brands clears UI state (`frontend/src/App.tsx`) and never crosses banks; `delete_bank` + `services.reset_demo_data` only touch demo brands (`urbanthread`, `brewbox`).
+- **Retain (`backend/app/memory.py`, `backend/app/services.py`, `backend/app/voice.py`)**:
+  - Historical backfill (`services.backfill_brand_memory` -> `memory.retain_batch`) retains brand tone, past interactions, and outcomes.
+  - Decision outcomes (`services.record_decision` -> `memory.retain`) store approvals, edits, and rejections/negative reactions (`FAILURE TO AVOID ...`).
+  - Voice lessons from edits (`voice.analyze_and_retain_edit` -> `memory.retain`) extract one short rule on non-trivial edits (`similarity <= 0.95`), dedupe or reinforce via `voice._find_similar_lesson`, and retain with `metadata={"type": "voice_lesson", "category", "applies_to", "brand_id"}`.
+- **Recall (`backend/app/services.py`, `backend/app/voice.py`)**:
+  - `services.generate_draft` runs two separate Hindsight recalls per memory-assisted draft: (1) follower history & similar-comment outcomes via `memory.recall`, and (2) brand voice lessons via `voice.recall_voice_lessons` (capped at 5; follower facts override general style rules).
+  - Memory Explorer (`services.search_brand_memory` -> `memory.recall`) and `voice.get_brand_voice_lessons` query only the active brand's bank.
+- **Reflect & fallback**: `memory.reflect` (`areflect`) is wrapped for bank synthesis; if Hindsight is unreachable (`memory.MemoryError`), `generate_draft` sets `memory_unavailable=true` / `voice_unavailable=true` and still returns a Groq draft.
 
 ## Architecture
 
@@ -42,47 +38,80 @@ flowchart LR
   API -->|retain / recall / reflect / delete_bank| HS["Hindsight Cloud / Server"]
 ```
 
-## Setup & Local Run
+## Setup & Local Run (Windows PowerShell)
 
-1. Copy `.env.example` to `.env` and fill in your credentials (`HINDSIGHT_BASE_URL`, `HINDSIGHT_API_KEY`, `GROQ_API_KEY`).
-2. Backend:
-   ```bash
+1. Copy `.env.example` to `.env` and fill in your values (never commit `.env`):
+   ```powershell
+   Copy-Item .env.example .env
+   ```
+   Environment variable names (set values locally, never in frontend code):
+   - Backend: `HINDSIGHT_BASE_URL`, `HINDSIGHT_API_KEY`, `GROQ_API_KEY`, `GROQ_MODEL`, `GROQ_FALLBACK_MODEL`, `EXPERIMENT_ROUNDS`, `EXPERIMENT_COMMENTS_PER_ROUND`, `ALLOWED_ORIGINS`, `DATABASE_URL`
+   - Frontend: `VITE_API_URL`
+
+2. Start the FastAPI backend:
+   ```powershell
    cd backend
    python -m venv .venv
-   # Windows PowerShell: .\.venv\Scripts\Activate.ps1
+   .\.venv\Scripts\Activate.ps1
    pip install -r requirements.txt
    python scripts/seed.py
    uvicorn app.main:app --reload
    ```
-3. Frontend:
-   ```bash
+
+3. Start the Vite frontend in a second terminal:
+   ```powershell
    cd frontend
    npm install
    npm run dev
    ```
-4. Open `http://localhost:5173`. Optional: set `VITE_API_URL` in `frontend/.env` (default `http://127.0.0.1:8000`).
+
+4. Open `http://localhost:5173` (defaults `VITE_API_URL` to `http://127.0.0.1:8000`).
 
 ## Screenshots
 
-[TODO: add UI screenshots to `docs/` (no screenshot image files are in `docs/` yet) and embed them here with relative paths.]
+![Reply Studio side-by-side comparison for Ravi](docs/reply-studio.png)
+*Reply Studio: Ravi selected with side-by-side generic vs. Hindsight memory drafts and referenced Memory trail items.*
+
+![Why this reply, voice lessons applied, and lesson learned from edit](docs/why-and-lessons.png)
+*Explainable memory & edit learning: Why this reply, applied voice-lesson chips, and the Lesson Learned card with normalized edit distance.*
+
+![Insights KPI tiles and learning curves](docs/insights.png)
+*Insights panel: real KPI tiles, approval/edit batch curve, no-memory vs. memory bars, simulated experiment edit metrics, and saved voice lessons.*
+
+![BrewBox brand isolation view](docs/isolation.png)
+*Brand isolation: switching to BrewBox loads its separate inbox and brand-specific Hindsight memory trail with zero UrbanThread leakage.*
 
 ## Band AI Desktop
 
-[TODO: describe how Band AI desktop was used, add screenshot]
+We used Band AI Desktop to run an agent review (Express Reviewer) of the PulseMind GitHub repo and README, checking for missing documentation, setup instructions, screenshots, demo links and hackathon requirements. Its suggestions guided our README and submission checklist.
+
+![Band AI Desktop Express Reviewer session](docs/band-ai.png)
+*Band AI Desktop: README review completed by Express Reviewer.*
+
+## Hackathon Submission Checklist
+
+- [ ] GitHub repo set to Public (`https://github.com/mohan21o6/Pulsemind`)
+- [x] `README.md` updated with architecture, setup, links table, and honest limitations
+- [x] UI & Band AI screenshots saved in `docs/` and embedded in `README.md`
+- [ ] Live demo deployed and link added (`[TODO: add Vercel link]`)
+- [ ] Demo video recorded and link added (`[TODO: add video link]`)
+- [x] Band AI Desktop review completed and documented (`docs/band-ai.png`)
+- [ ] Article published (`submission/ARTICLE.md` drafted; `[TODO: add article link]`)
+- [ ] Social post published (`submission/SOCIAL_POST.md` drafted; `[TODO: add post link]`)
+- [x] Hindsight explanation prepared for submission form (`submission/SUBMISSION.md`)
 
 ## Honest Limitations
 
 - **Synthetic data**: `UrbanThread` and `BrewBox` followers, comments, and historical decisions are fictional synthetic demo data.
-- **Simulated reviewer**: The A/B experiment uses a Groq LLM judge evaluating a hidden rulebook—not real human operators or real followers.
-- **Small sample experiments**: Standard runs use `6x5` (`30` training + `10` held-out); quick mode uses `2x3` (`6` training + `4` held-out). Single-run LLM variance applies.
-- **Groq free-tier rate limits**: Free-tier daily quotas (`100` RPD on `openai/gpt-oss-120b` / fallback models) can trigger fallback models mid-run; runs that use non-primary models are explicitly flagged `"MIXED MODELS - not a fair comparison"` and are inconclusive.
-- **No live social APIs yet**: Comments are seeded or added manually (`POST /brands/{brand_id}/comments`); live connectors are on the roadmap.
+- **Simulated reviewer**: The A/B experiment (`backend/app/experiment.py`) uses a Groq LLM judge evaluating a hidden rulebook—not real human operators or real followers.
+- **Small mixed-model experiment runs**: Quick runs (`2x3` + held-out) hit Groq free-tier rate limits (`100` RPD on `openai/gpt-oss-120b`), triggered fallback models, and are explicitly flagged by the app as `"MIXED MODELS - not a fair comparison"`—making those runs inconclusive.
+- **No live Instagram/Meta/YouTube connection yet**: Inbound comments are seeded or pasted manually via `+ New`; live connectors are on the roadmap.
 - **Render free-tier caveats**: Render free disks are ephemeral (SQLite resets on redeploy/restart; startup seeds empty tables idempotently without auto-running Hindsight backfill—use **Demo Reset** or `POST /brands/{brand_id}/memory/backfill` after cold start) and free instances cold-start slowly.
 
 ## Deployment Config
 
-- **Backend (Render)**: Configured via `render.yaml` (`rootDir: backend`, `pip install -r requirements.txt`, `uvicorn app.main:app --host 0.0.0.0 --port $PORT`). Set `HINDSIGHT_BASE_URL`, `HINDSIGHT_API_KEY`, `GROQ_API_KEY`, `GROQ_MODEL`, `GROQ_FALLBACK_MODEL`, `ALLOWED_ORIGINS`, `EXPERIMENT_ROUNDS`, `EXPERIMENT_COMMENTS_PER_ROUND`.
-- **Frontend (Vercel)**: Configured via `frontend/vercel.json` (root directory `frontend`, Vite build). Set `VITE_API_URL` (no API keys in frontend).
+- **Backend (Render)**: Configured via `render.yaml` (`rootDir: backend`, `pip install -r requirements.txt`, `uvicorn app.main:app --host 0.0.0.0 --port $PORT`).
+- **Frontend (Vercel)**: Configured via `frontend/vercel.json` (root directory `frontend`, Vite build).
 
 ## Roadmap
 
