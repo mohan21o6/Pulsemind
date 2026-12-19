@@ -6,9 +6,10 @@
 | --- | --- |
 | GitHub repo | https://github.com/mohan21o6/Pulsemind |
 | Live demo | [https://pulsemind-coral.vercel.app] |
-| Demo video | [TODO: add video link] |
+| Demo video | [https://youtu.be/S-8QB499GII?si=L56gITaWtQa8HuEO] |
 | Article | [TODO: add article link] |
-| Social post | [TODO: add post link] |
+| Social post (LinkedIn) | [https://lnkd.in/p/dcJE2_6B] |
+| Reddit post | [https://www.reddit.com/r/SideProject/s/bQ8T3gJTbr] |
 
 ## Problem & Overview
 
@@ -83,12 +84,12 @@ flowchart LR
 
 ## Band AI Desktop
 
-We used Band AI Desktop to run an agent review (Express Reviewer) of the PulseMind GitHub repo and README, checking for missing documentation, setup instructions, screenshots, demo links and hackathon requirements. Its suggestions guided our README and submission checklist.
+We used Band AI Desktop to run an agent review (Express Reviewer) of the PulseMind GitHub repo and README, checking for missing documentation, setup instructions, screenshots, demo links and project requirements. Its suggestions guided our README and submission checklist.
 
 ![Band AI Desktop Express Reviewer session](docs/band-ai.png)
 *Band AI Desktop: README review completed by Express Reviewer.*
 
-## Hackathon Submission Checklist
+## Submission Checklist
 
 - [ ] GitHub repo set to Public (`https://github.com/mohan21o6/Pulsemind`)
 - [x] `README.md` updated with architecture, setup, links table, and honest limitations

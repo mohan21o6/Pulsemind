@@ -1,4 +1,4 @@
-# PulseMind — HackwithHyderabad 4.0 Submission Checklist
+# PulseMind — Submission Checklist
 
 > Status rule: marked **done** (`[x]`) only for items verifiably completed inside this repository; external links, deployments, screenshots, and team inputs remain **pending** (`[ ]`).
 
@@ -12,7 +12,7 @@
 | Live demo warmed & verified | [ ] pending | Hit `GET /health` + verify `/compare` on deployed URL before judging |
 | Article published (`[TODO: article URL]`) | [ ] pending | Draft ready in `submission/ARTICLE.md`; publish and update `[TODO]` links |
 | Social posts published (`[TODO: social post URL]`) | [ ] pending | LinkedIn, X thread, and Instagram copy ready in `submission/SOCIAL_POST.md` |
-| Video content per team member | [ ] pending | Record/assign per-member video intro/segment as required by hackathon rules |
+| Video content per team member | [ ] pending | Record/assign per-member video intro/segment as required by project rules |
 | Band AI Desktop description & screenshot | [ ] pending | Fill `[TODO: describe how Band AI desktop was used, add screenshot]` in `README.md` and `submission/SUBMISSION.md` |
 | Hindsight explanation pasted into submission form | [ ] pending | Copy "How Hindsight Memory Is Used" (~250 words) from `submission/SUBMISSION.md` into the form |
 | Submission text document (`submission/SUBMISSION.md`) | [x] done | Created with problem, solution, Hindsight usage, innovation, limitations, and `[TODO]` links/team placeholders |

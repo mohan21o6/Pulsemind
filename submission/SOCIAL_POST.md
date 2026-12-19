@@ -6,7 +6,7 @@
 
 Most AI social media tools draft replies in a vacuum. They do not remember what a follower asked last month, which reply style got rejected, or how your team actually edits drafts.
 
-For **#HackwithHyderabad**, I built **PulseMind**—an engagement studio where **every reply outcome teaches the agent**.
+I built **PulseMind**—an engagement studio where **every reply outcome teaches the agent**.
 
 > "Other tools reply. PulseMind learns which replies work, from every outcome, and shows the numbers."
 
@@ -22,7 +22,7 @@ Repo: https://github.com/mohan21o6/Pulsemind
 Live demo: [TODO: live link]
 Demo video: [TODO: video link]
 
-#HackwithHyderabad #Hindsight #AIAgents
+#Hindsight #AIAgents #AgentMemory #LLM
 
 ---
 
@@ -31,7 +31,7 @@ Demo video: [TODO: video link]
 **Post 1/5:**
 Stateless AI reply tools repeat the sizing, shipping, and tone mistakes you already fixed yesterday.
 
-I built PulseMind for #HackwithHyderabad—an #AIAgents studio using #Hindsight memory to learn from every reply.
+I built PulseMind—an #AIAgents studio using #Hindsight #AgentMemory to learn from every reply.
 
 https://github.com/mohan21o6/Pulsemind
 
@@ -49,7 +49,7 @@ In Reply Studio, click Compare to see:
 - Right: memory-grounded draft citing recalled facts by index
 - Below: Memory trail + "Why this reply" + voice lessons applied
 
-Demo video: [TODO: video link] #HackwithHyderabad
+Demo video: [TODO: video link] #AgentMemory
 
 **Post 4/5:**
 When you edit a draft, PulseMind computes deterministic diff features (word count, emojis, normalized edit distance), extracts a reusable style rule via Groq, and retains it into Hindsight so edit distance trends down over time.
@@ -59,7 +59,7 @@ When you edit a draft, PulseMind computes deterministic diff features (word coun
 **Post 5/5:**
 Honest scope: current brands (`UrbanThread`, `BrewBox`) use synthetic data, experiments use an LLM judge (flagged on mixed models), and YouTube/Meta connectors are next.
 
-Repo: https://github.com/mohan21o6/Pulsemind #HackwithHyderabad
+Repo: https://github.com/mohan21o6/Pulsemind #AIAgents
 
 ---
 
@@ -67,7 +67,7 @@ Repo: https://github.com/mohan21o6/Pulsemind #HackwithHyderabad
 
 Other tools reply. PulseMind learns which replies work, from every outcome, and shows the numbers. 💡
 
-Built for #HackwithHyderabad with persistent, brand-isolated memory from #Hindsight and Groq LLM drafting. Compare generic drafts vs. memory-grounded replies, inspect the exact Memory trail, and teach the agent your brand voice every time you edit a draft.
+Built with persistent, brand-isolated #AgentMemory from #Hindsight and Groq LLM drafting. Compare generic drafts vs. memory-grounded replies, inspect the exact Memory trail, and teach the agent your brand voice every time you edit a draft.
 
 Note: built with synthetic demo brands today; YouTube & Instagram live connectors are next!
 
@@ -75,4 +75,4 @@ GitHub: https://github.com/mohan21o6/Pulsemind
 Live demo: [TODO: live link]
 Video: [TODO: video link]
 
-#HackwithHyderabad #Hindsight #AIAgents #BuildInPublic
+#Hindsight #AIAgents #AgentMemory #LLM #BuildInPublic

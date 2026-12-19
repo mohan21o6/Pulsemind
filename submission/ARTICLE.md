@@ -2,7 +2,7 @@
 
 Every social media AI tool promises faster replies. Almost none of them get smarter after you correct them.
 
-That gap is why I built **PulseMind** for HackwithHyderabad 4.0. Managing replies for a startup or creator brand means handling repeat context: a customer who hit a sizing issue last month, a shipping delay needing a real next step, or a brand rule like dropping emojis on complaint replies. Stateless prompt templates forget all of it once a session ends.
+That gap is why I built **PulseMind**. Managing replies for a startup or creator brand means handling repeat context: a customer who hit a sizing issue last month, a shipping delay needing a real next step, or a brand rule like dropping emojis on complaint replies. Stateless prompt templates forget all of it once a session ends.
 
 ## Why Stateless Bots Fail
 

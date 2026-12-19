@@ -1,4 +1,4 @@
-# PulseMind — HackwithHyderabad 4.0 Submission Package
+# PulseMind — Submission Package
 
 > Copy-paste ready submission document. All placeholders requiring your live links or personal details are marked `[TODO: ...]`.
 

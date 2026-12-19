@@ -26,4 +26,4 @@ PulseMind is a social media engagement agent that drafts replies to comments and
 - **Deploy & CORS**: `ALLOWED_ORIGINS` configures FastAPI CORS. Startup seeds empty SQLite DB idempotently without auto-running Hindsight backfill. Configured for Render (`render.yaml`) and Vercel (`frontend/vercel.json`).
 
 ## Current Phase
-- **Phase 5 Complete (Hackathon Demo Ready)**: UI restyled (`#0B1020` / `#131A2E`, 3-column responsive layout, Space Grotesk + Inter, Memory trail timeline, real-data KPI tiles), root `README.md` finalized with Mermaid diagram & honest limitations, deploy prep (`render.yaml`, `frontend/vercel.json`, `ALLOWED_ORIGINS`), and clean git commit created.
+- **Phase 5 Complete (Demo Ready)**: UI restyled (`#0B1020` / `#131A2E`, 3-column responsive layout, Space Grotesk + Inter, Memory trail timeline, real-data KPI tiles), root `README.md` finalized with Mermaid diagram & honest limitations, deploy prep (`render.yaml`, `frontend/vercel.json`, `ALLOWED_ORIGINS`), and clean git commit created.
