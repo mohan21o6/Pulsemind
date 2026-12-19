@@ -7,7 +7,7 @@
 | GitHub repo | https://github.com/mohan21o6/Pulsemind |
 | Live demo | [https://pulsemind-coral.vercel.app] |
 | Demo video | [https://youtu.be/S-8QB499GII?si=L56gITaWtQa8HuEO] |
-| Article | [TODO: add article link] |
+| Article | [https://medium.com/@rajesh955321/i-built-a-social-media-agent-that-learns-from-every-reply-using-hindsight-3feee070ea5c] |
 | Social post (LinkedIn) | [https://lnkd.in/p/dcJE2_6B] |
 | Reddit post | [https://www.reddit.com/r/SideProject/s/bQ8T3gJTbr] |
 
